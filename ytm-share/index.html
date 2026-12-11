@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
+<meta name="description" content="YTM Share — 把正在听的音乐，分享成一张漂亮的音乐卡片。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YTM Share · Music moments">
+<meta property="og:description" content="Create a beautiful YouTube Music sharing card.">
+<meta property="og:image" content="https://www.youtube.com/s/desktop/5e2d3f5f/img/favicon_144x144.png">
+<title>YTM Share — Music moments</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0c10;--panel:#14161d;--panel2:#1b1e27;--text:#f5f6fa;--muted:#9ba1b2;--line:#2a2e39;--accent:#d8f36a;--accentText:#15180a;--shadow:0 22px 70px #0008}
+[data-theme="light"]{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--panel2:#eef0f3;--text:#17191f;--muted:#6d7280;--line:#dfe2e8;--accent:#33451b;--accentText:#fff;--shadow:0 22px 60px #28304418}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34394a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{max-width:980px;margin:auto;padding:24px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.12em}.logo{width:36px;height:36px;border-radius:12px;background:var(--accent);color:var(--accentText);display:grid;place-items:center;font-size:19px}.top-actions{display:flex;gap:8px}.iconbtn,.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 13px}.hero{text-align:center;margin:0 auto 30px;max-width:650px}.eyebrow{font-size:11px;letter-spacing:.24em;color:var(--muted);font-weight:700}.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.05;letter-spacing:-.055em;margin:13px 0}.hero p{color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:20px;align-items:start}.panel{background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}.panel h2{font-size:15px;margin:0 0 16px}.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--text);outline:none}.field input:focus{border-color:var(--accent)}.row{display:flex;gap:9px}.row>*{min-width:0}.row .field{flex:1}.primary{border:0;border-radius:12px;background:var(--accent);color:var(--accentText);padding:13px 17px;font-weight:800}.wide{width:100%}.secondary{font-weight:650}.hint{font-size:12px;color:var(--muted);margin:10px 0 0}.status{font-size:12px;color:var(--muted);min-height:20px;margin-top:8px}.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.seg{display:flex;gap:5px;background:var(--panel2);padding:4px;border-radius:11px}.seg button{border:0;background:transparent;color:var(--muted);padding:7px 9px;border-radius:8px;font-size:12px}.seg button.active{background:var(--panel);color:var(--text);box-shadow:0 1px 4px #0002}.art{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:1/1;background:linear-gradient(145deg,#2b3447,#10131b);display:grid;place-items:center}.art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#0009)}.art-fallback{font-size:76px;opacity:.8}.card-info{padding:18px 2px 4px}.card-title{font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.035em;overflow-wrap:anywhere}.artist{color:var(--muted);margin-top:6px}.source{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;letter-spacing:.08em;margin-top:17px}.yt-dot{width:8px;height:8px;border-radius:50%;background:#ff4055}.card-minimal .art{border-radius:50%;aspect-ratio:1/1;max-width:270px;margin:auto}.card-minimal .card-info{text-align:center}.card-editorial .art{aspect-ratio:16/10}.card-editorial .card-title{font-family:Georgia,serif;font-weight:500;font-size:30px}.card-minimal .card-title{font-size:22px}.preview{transition:.2s}.preview-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.preview-actions button{font-size:13px;padding:12px 8px}.playlink{display:block;text-decoration:none;text-align:center;background:var(--panel2);border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:9px;font-size:13px;font-weight:700}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f5f6fa;color:#17191f;padding:10px 15px;border-radius:999px;font-size:13px;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+@media(max-width:720px){.wrap{padding:18px 14px 42px}.layout{grid-template-columns:1fr}.top{margin-bottom:27px}.hero{margin-bottom:24px}.panel{padding:17px}.preview-panel{order:2}.editor-panel{order:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><span class="logo">♫</span><span>YTM <span style="opacity:.55">SHARE</span></span></div>
+  <div class="top-actions"><button class="iconbtn" id="themeBtn" aria-label="切换主题">☼</button></div>
+</header>
+<section class="hero">
+  <div class="eyebrow">YOUR MUSIC · YOUR MOMENT</div>
+  <h1>Share what<br>you're listening to.</h1>
+  <p>把正在听的音乐，变成一张属于你的分享卡片。</p>
+</section>
+<main class="layout">
+<section class="panel editor-panel">
+  <h2>01 / 歌曲信息</h2>
+  <div class="field"><label for="url">YouTube Music / YouTube 歌曲链接</label><input id="url" type="url" placeholder="https://music.youtube.com/watch?v=..." autocomplete="url"></div>
+  <button class="primary wide" id="fetchBtn">识别歌曲信息 ↗</button>
+  <div class="status" id="status" role="status">粘贴歌曲链接后开始。也可以手动填写下面的信息。</div>
+  <div class="field"><label for="title">歌曲名称</label><input id="title" maxlength="120" placeholder="Song title"></div>
+  <div class="field"><label for="artist">歌手 / 艺人</label><input id="artist" maxlength="120" placeholder="Artist name"></div>
+  <div class="field"><label for="cover">封面图片地址（可选）</label><input id="cover" type="url" placeholder="https://..."></div>
+  <div class="field"><label for="note">分享短句（可选）</label><input id="note" maxlength="100" placeholder="Some songs feel like memories."></div>
+  <div class="row">
+    <button class="secondary" id="resetBtn" style="flex:1">清空</button>
+    <button class="secondary" id="sampleBtn" style="flex:1">载入示例</button>
+  </div>
+  <p class="hint">说明：歌曲识别依赖 YouTube oEmbed 公共接口，可能受网络、地区或视频设置影响。识别失败时可手动填写。</p>
+</section>
+<section class="panel preview-panel">
+  <div class="preview-head"><h2 style="margin:0">02 / 卡片预览</h2><div class="seg" id="styles">
+    <button data-style="classic" class="active">经典</button><button data-style="minimal">极简</button><button data-style="editorial">杂志</button>
+  </div></div>
+  <div class="preview card-classic" id="preview">
+    <div class="art"><img id="artImg" class="hidden" alt="专辑封面"><div class="art-fallback" id="fallback">♫</div></div>
+    <div class="card-info"><div class="card-title" id="showTitle">Your song title</div><div class="artist" id="showArtist">Artist name</div><div class="source"><span class="yt-dot"></span> YOUTUBE MUSIC <span id="showNote" style="margin-left:auto;letter-spacing:0"></span></div></div>
+  </div>
+  <a class="playlink" id="playLink" href="https://music.youtube.com/" target="_blank" rel="noopener">▶ 在 YouTube Music 中聆听</a>
+  <div class="preview-actions">
+    <button class="primary" id="makeBtn">生成分享链接</button>
+    <button class="secondary" id="shareBtn">系统分享</button>
+    <button class="secondary" id="copyBtn">复制链接</button>
+    <button class="secondary" id="imageBtn">保存卡片图片</button>
+  </div>
+  <div class="status" id="shareStatus">生成链接后，可粘贴到微信聊天或朋友圈。</div>
+</section>
+</main>
+<div class="foot">YTM SHARE · An independent fan-made project · Not affiliated with YouTube or Google.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+const fields=['url','title','artist','cover','note'];
+let style='classic',shareUrl='';
+const safe=(v,max=300)=>String(v||'').slice(0,max);
+function videoId(raw){
+ try{
+  const u=new URL(raw);
+  if(u.hostname.includes('youtu.be')) return u.pathname.split('/').filter(Boolean)[0]||'';
+  if(u.searchParams.get('v')) return u.searchParams.get('v');
+  const p=u.pathname.split('/').filter(Boolean);
+  if(['shorts','embed','live'].includes(p[0])) return p[1]||'';
+ }catch(e){}
+ return '';
+}
+function songUrl(raw){
+ const id=videoId(raw);
+ return id?'https://music.youtube.com/watch?v='+encodeURIComponent(id):raw;
+}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function setStatus(msg){$('status').textContent=msg}
+function update(){
+ const title=$('title').value.trim()||'Your song title';
+ const artist=$('artist').value.trim()||'Artist name';
+ $('showTitle').textContent=title;$('showArtist').textContent=artist;
+ $('showNote').textContent=$('note').value.trim();
+ const cover=$('cover').value.trim();
+ if(cover){$('artImg').src=cover;$('artImg').classList.remove('hidden');$('fallback').classList.add('hidden')}
+ else{$('artImg').classList.add('hidden');$('fallback').classList.remove('hidden')}
+ const link=songUrl($('url').value.trim());
+ $('playLink').href=/^https?:\/\//i.test(link)?link:'https://music.youtube.com/';
+ shareUrl='';
+}
+fields.forEach(id=>$(id).addEventListener('input',update));
+$('fetchBtn').addEventListener('click',async()=>{
+ const raw=$('url').value.trim(),id=videoId(raw);
+ if(!id){setStatus('没有识别到有效的视频 ID。请检查链接，或手动填写歌曲信息。');return}
+ setStatus('正在尝试读取 YouTube 歌曲信息…');
+ $('fetchBtn').disabled=true;
+ try{
+  const canonical='https://www.youtube.com/watch?v='+encodeURIComponent(id);
+  const res=await fetch('https://www.youtube.com/oembed?url='+encodeURIComponent(canonical)+'&format=json');
+  if(!res.ok) throw new Error('oEmbed unavailable');
+  const data=await res.json();
+  $('title').value=safe(data.title,120);
+  $('artist').value=safe(data.author_name,120);
+  $('cover').value='https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg';
+  update();setStatus('已读取标题和封面。歌手信息可能是频道名称，请检查并按需修改。');
+ }catch(e){
+  $('cover').value='https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg';
+  update();setStatus('自动识别接口暂不可用，已尝试填入视频封面。请手动填写歌名和歌手。');
+ }finally{$('fetchBtn').disabled=false}
+});
+document.querySelectorAll('#styles button').forEach(btn=>btn.addEventListener('click',()=>{
+ style=btn.dataset.style;document.querySelectorAll('#styles button').forEach(b=>b.classList.toggle('active',b===btn));
+ $('preview').className='preview card-'+style;
+}));
+function payload(){
+ return {u:songUrl($('url').value.trim()),t:safe($('title').value.trim(),120),a:safe($('artist').value.trim(),120),c:safe($('cover').value.trim(),600),n:safe($('note').value.trim(),100),s:style};
+}
+function makeUrl(){
+ const p=payload();
+ if(!p.u||p.u==='https://music.youtube.com/'){setStatus('请先粘贴 YouTube Music 歌曲链接。');return ''}
+ const q=new URLSearchParams(p);
+ const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('song',btoa(unescape(encodeURIComponent(JSON.stringify(p)))));
+ shareUrl=u.toString();$('shareStatus').textContent='分享链接已生成。链接包含歌曲信息，打开后会自动还原卡片。';
+ return shareUrl;
+}
+$('makeBtn').addEventListener('click',()=>{const u=makeUrl();if(u){$('shareStatus').textContent='分享链接已生成，可复制或系统分享。';toast('分享链接已生成')}});
+$('copyBtn').addEventListener('click',async()=>{
+ const u=shareUrl||makeUrl();if(!u)return;
+ try{await navigator.clipboard.writeText(u);toast('链接已复制')}catch(e){prompt('复制下面的分享链接：',u)}
+});
+$('shareBtn').addEventListener('click',async()=>{
+ const u=shareUrl||makeUrl();if(!u)return;
+ if(navigator.share){try{await navigator.share({title:$('title').value||'YTM Share',text: $('artist').value||'YouTube Music',url:u})}catch(e){}}
+ else{try{await navigator.clipboard.writeText(u);toast('当前浏览器不支持系统分享，链接已复制')}catch(e){prompt('分享链接：',u)}}
+});
+$('resetBtn').addEventListener('click',()=>{fields.forEach(id=>$(id).value='');update();setStatus('已清空。')});
+$('sampleBtn').addEventListener('click',()=>{
+ $('url').value='https://music.youtube.com/watch?v=ZbZSe6N_BXs';
+ $('title').value='Happy';$('artist').value='Pharrell Williams';
+ $('cover').value='https://i.ytimg.com/vi/ZbZSe6N_BXs/hqdefault.jpg';
+ $('note').value='A little sunshine for today.';update();setStatus('已载入示例歌曲。')
+});
+$('themeBtn').addEventListener('click',()=>{
+ const light=document.documentElement.dataset.theme!=='light';
+ document.documentElement.dataset.theme=light?'light':'dark';
+ $('themeBtn').textContent=light?'☾':'☼';
+});
+$('imageBtn').addEventListener('click',async()=>{
+ const node=$('preview');
+ if(!window.html2canvas){setStatus('图片导出组件尚未加载，请稍后重试或使用手机截图。');return}
+ try{const canvas=await html2canvas(node,{backgroundColor:null,scale:2,useCORS:true});const a=document.createElement('a');a.download='ytm-share-card.png';a.href=canvas.toDataURL('image/png');a.click()}
+ catch(e){setStatus('图片导出失败。请使用手机截图保存卡片。')}
+});
+function loadShared(){
+ const encoded=new URLSearchParams(location.search).get('song');
+ if(!encoded)return;
+ try{
+  const p=JSON.parse(decodeURIComponent(escape(atob(encoded))));
+  $('url').value=p.u||'';$('title').value=p.t||'';$('artist').value=p.a||'';$('cover').value=p.c||'';$('note').value=p.n||'';
+  if(['classic','minimal','editorial'].includes(p.s)){style=p.s;document.querySelectorAll('#styles button').forEach(b=>b.classList.toggle('active',b.dataset.style===style));$('preview').className='preview card-'+style}
+  update();setStatus('已载入分享的歌曲。');$('shareStatus').textContent='这是别人分享的歌曲卡片。点击下方按钮可前往 YouTube Music。';
+ }catch(e){setStatus('分享参数无法读取，请检查链接。')}
+}
+update();loadShared();
+})();
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</body></html>
