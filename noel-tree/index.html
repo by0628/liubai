@@ -670,14 +670,15 @@
           id: 'ice',
           label: '🎨 冰晶蓝',
           name: '冰晶蓝',
-          treeTint: new THREE.Color('#ffffff'),
+          treeTint: new THREE.Color('#38bdf8'),
+          treeSecondary: new THREE.Color('#e0f2fe'),
           ribbonColor: new THREE.Color('#fbbf24'),
           snowColor: new THREE.Color('#e0f2fe'),
           topperColor: new THREE.Color('#bae6fd'),
           auroraA: new THREE.Color('#0284c7'),
           auroraB: new THREE.Color('#38bdf8'),
-          cssGlow: 'rgba(147, 210, 255, 0.75)',
-          cssOuter: 'rgba(56, 189, 248, 0.36)',
+          cssGlow: 'rgba(147, 210, 255, 0.78)',
+          cssOuter: 'rgba(56, 189, 248, 0.42)',
           cssAccent: '#7dd3fc',
           cssAccentBg: 'rgba(125, 211, 252, 0.16)',
           cssAccentBorder: 'rgba(125, 211, 252, 0.58)'
@@ -686,49 +687,52 @@
           id: 'gold',
           label: '🎨 暖金',
           name: '暖金',
-          treeTint: new THREE.Color('#ffe8b3'),
-          ribbonColor: new THREE.Color('#fffbeb'),
+          treeTint: new THREE.Color('#f59e0b'),
+          treeSecondary: new THREE.Color('#fef08a'),
+          ribbonColor: new THREE.Color('#ffffff'),
           snowColor: new THREE.Color('#fef3c7'),
-          topperColor: new THREE.Color('#fde68a'),
+          topperColor: new THREE.Color('#fde047'),
           auroraA: new THREE.Color('#b45309'),
-          auroraB: new THREE.Color('#f59e0b'),
-          cssGlow: 'rgba(253, 224, 71, 0.78)',
-          cssOuter: 'rgba(245, 158, 11, 0.38)',
+          auroraB: new THREE.Color('#fbbf24'),
+          cssGlow: 'rgba(253, 224, 71, 0.85)',
+          cssOuter: 'rgba(245, 158, 11, 0.48)',
           cssAccent: '#fde047',
-          cssAccentBg: 'rgba(251, 191, 36, 0.18)',
-          cssAccentBorder: 'rgba(251, 191, 36, 0.65)'
+          cssAccentBg: 'rgba(251, 191, 36, 0.22)',
+          cssAccentBorder: 'rgba(251, 191, 36, 0.72)'
         },
         {
           id: 'rose',
           label: '🎨 粉紫',
           name: '粉紫',
-          treeTint: new THREE.Color('#fbcfe8'),
-          ribbonColor: new THREE.Color('#f5d0fe'),
+          treeTint: new THREE.Color('#ec4899'),
+          treeSecondary: new THREE.Color('#d8b4fe'),
+          ribbonColor: new THREE.Color('#fde68a'),
           snowColor: new THREE.Color('#fce7f3'),
-          topperColor: new THREE.Color('#e879f9'),
+          topperColor: new THREE.Color('#f472b6'),
           auroraA: new THREE.Color('#9333ea'),
-          auroraB: new THREE.Color('#f472b6'),
-          cssGlow: 'rgba(244, 114, 182, 0.78)',
-          cssOuter: 'rgba(192, 132, 252, 0.38)',
+          auroraB: new THREE.Color('#ec4899'),
+          cssGlow: 'rgba(244, 114, 182, 0.85)',
+          cssOuter: 'rgba(192, 132, 252, 0.48)',
           cssAccent: '#f472b6',
-          cssAccentBg: 'rgba(244, 114, 182, 0.18)',
-          cssAccentBorder: 'rgba(244, 114, 182, 0.62)'
+          cssAccentBg: 'rgba(244, 114, 182, 0.22)',
+          cssAccentBorder: 'rgba(244, 114, 182, 0.72)'
         },
         {
           id: 'aurora',
           label: '🎨 极光绿',
           name: '极光绿',
-          treeTint: new THREE.Color('#bbf7d0'),
+          treeTint: new THREE.Color('#10b981'),
+          treeSecondary: new THREE.Color('#5eead4'),
           ribbonColor: new THREE.Color('#e0f2fe'),
           snowColor: new THREE.Color('#dcfce7'),
-          topperColor: new THREE.Color('#5eead4'),
+          topperColor: new THREE.Color('#34d399'),
           auroraA: new THREE.Color('#059669'),
           auroraB: new THREE.Color('#2dd4bf'),
-          cssGlow: 'rgba(52, 211, 153, 0.78)',
-          cssOuter: 'rgba(45, 212, 191, 0.38)',
+          cssGlow: 'rgba(52, 211, 153, 0.85)',
+          cssOuter: 'rgba(45, 212, 191, 0.48)',
           cssAccent: '#34d399',
-          cssAccentBg: 'rgba(52, 211, 153, 0.18)',
-          cssAccentBorder: 'rgba(52, 211, 153, 0.62)'
+          cssAccentBg: 'rgba(52, 211, 153, 0.22)',
+          cssAccentBorder: 'rgba(52, 211, 153, 0.72)'
         }
       ];
 
@@ -740,7 +744,7 @@
         goldenAngle: Math.PI * (3 - Math.sqrt(5)),
         goldSparkleRatio: 0.065,
         ribbonTurns: 5.8,
-        introDuration: 3.0,
+        introDuration: 3.4,
         morphDuration: 1.55,
         autoRotateSpeed: 0.22,
         tiers: {
@@ -1107,6 +1111,7 @@
       let currentThemeIdx = 0;
       const liveTheme = {
         treeTint: THEMES[0].treeTint.clone(),
+        treeSecondary: THEMES[0].treeSecondary.clone(),
         ribbonColor: THEMES[0].ribbonColor.clone(),
         snowColor: THEMES[0].snowColor.clone(),
         topperColor: THEMES[0].topperColor.clone(),
@@ -1123,6 +1128,7 @@
         uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, PERF.pixelRatioCap) },
         uTexture: { value: particleTexture },
         uThemeTint: { value: liveTheme.treeTint },
+        uThemeSecondary: { value: liveTheme.treeSecondary },
         uRibbonTint: { value: liveTheme.ribbonColor },
         uCursorPos: { value: new THREE.Vector3(0, 0, 0) },
         uCursorActive: { value: 0 }
@@ -1137,6 +1143,7 @@
         attribute float aPhase;
         attribute float aSpeed;
         attribute float aIsRibbon;
+        attribute float aHeightNorm;
 
         uniform float uTime;
         uniform float uMorph;
@@ -1145,6 +1152,7 @@
         uniform float uAudioPulse;
         uniform float uPixelRatio;
         uniform vec3 uThemeTint;
+        uniform vec3 uThemeSecondary;
         uniform vec3 uRibbonTint;
         uniform vec3 uCursorPos;
         uniform float uCursorActive;
@@ -1159,8 +1167,11 @@
         }
 
         void main() {
-          // 1. 开场汇聚
-          vec3 treeTarget = mix(aIntroPos, position, uIntro);
+          // 1. 开场：从树顶星辰向下瀑布般螺旋展开整棵树
+          float localIntro = clamp((uIntro * 1.55 - (1.0 - aHeightNorm) * 0.55), 0.0, 1.0);
+          float easedIntro = 1.0 - pow(1.0 - localIntro, 3.0);
+          vec3 treeTarget = mix(aIntroPos, position, easedIntro);
+          treeTarget = rotateY(treeTarget, (1.0 - easedIntro) * 3.8);
 
           // 2. 散开螺旋旋涡
           vec3 morphed = mix(treeTarget, aScatterPos, uMorph);
@@ -1188,15 +1199,19 @@
           gl_Position = projectionMatrix * mvPosition;
 
           float twinkle = 0.62 + 0.38 * sin(uTime * aSpeed + aPhase);
-          float audioBoost = 1.0 + uAudioPulse * 0.26;
+          float audioBoost = 1.0 + uAudioPulse * 0.28;
           float sizePulse = (0.88 + 0.18 * sin(uTime * (aSpeed * 0.7) + aPhase * 1.3)) * audioBoost;
-          float introAlpha = smoothstep(0.0, 0.45, uIntro);
+          float introAlpha = smoothstep(0.0, 0.35, localIntro);
 
-          // 主题色平滑混合：树身混合 uThemeTint，光带混合 uRibbonTint
-          vec3 baseCol = mix(aColor * mix(vec3(1.0), uThemeTint, 0.68), uRibbonTint, aIsRibbon * 0.78);
-          // 比心状态略微融入玫瑰暖粉红心光
-          vec3 heartCol = mix(baseCol, vec3(1.0, 0.52, 0.74), uHeart * 0.62);
-          vColor = heartCol * (0.88 + 0.36 * twinkle + uAudioPulse * 0.22 + cursorGlow * 0.55);
+          // 基于亮度的鲜明主题着色：保留高光白色闪烁，主色与副色随主题显著变化
+          float sparkleWeight = smoothstep(0.75, 1.0, sin(aPhase * 3.7) * 0.5 + 0.5);
+          vec3 themedTree = mix(uThemeTint, uThemeSecondary, 0.38 + 0.45 * sparkleWeight);
+          themedTree = mix(themedTree, vec3(1.0), sparkleWeight * 0.45);
+          vec3 baseCol = mix(themedTree, uRibbonTint, aIsRibbon * 0.92);
+
+          // 比心状态融入玫瑰粉红心光
+          vec3 heartCol = mix(baseCol, vec3(1.0, 0.45, 0.72), uHeart * 0.72);
+          vColor = heartCol * (0.9 + 0.38 * twinkle + uAudioPulse * 0.25 + cursorGlow * 0.55);
           vAlpha = twinkle * introAlpha;
 
           gl_PointSize = aSize * sizePulse * (1.0 + cursorGlow * 0.45) * uPixelRatio * (310.0 / max(1.0, -mvPosition.z));
@@ -1245,6 +1260,7 @@
         const phases = new Float32Array(count);
         const speeds = new Float32Array(count);
         const isRibbonAttr = new Float32Array(count);
+        const heightNormAttr = new Float32Array(count);
 
         const cWhite = new THREE.Color('#ffffff');
         const cSilver = new THREE.Color('#e2e8f0');
@@ -1277,11 +1293,11 @@
             scatterPos[i * 3 + 1] = (Math.random() - 0.5) * 1.2;
             scatterPos[i * 3 + 2] = Math.sin(sAngle) * sR;
 
-            const iAngle = angle + Math.PI;
-            const iR = 16 + Math.random() * 8;
-            introPos[i * 3] = Math.cos(iAngle) * iR;
-            introPos[i * 3 + 1] = (t - 0.5) * 20;
-            introPos[i * 3 + 2] = Math.sin(iAngle) * iR;
+            heightNormAttr[i] = t;
+            // 从树顶星辰处向下螺旋展开
+            introPos[i * 3] = (Math.random() - 0.5) * 0.35;
+            introPos[i * 3 + 1] = H * 0.5 + 0.45;
+            introPos[i * 3 + 2] = (Math.random() - 0.5) * 0.35;
 
             const col = i % 3 === 0 ? cRibL : cRibM;
             colors[i * 3] = col.r;
@@ -1314,12 +1330,11 @@
             scatterPos[i * 3 + 1] = discY + Math.sin(discRadius * 0.6) * 0.45;
             scatterPos[i * 3 + 2] = Math.sin(discAngle) * discRadius;
 
-            const introTheta = Math.random() * Math.PI * 2;
-            const introPhi = Math.acos(2 * Math.random() - 1);
-            const introDist = 14 + Math.random() * 16;
-            introPos[i * 3] = Math.sin(introPhi) * Math.cos(introTheta) * introDist;
-            introPos[i * 3 + 1] = Math.cos(introPhi) * introDist * 0.7;
-            introPos[i * 3 + 2] = Math.sin(introPhi) * Math.sin(introTheta) * introDist;
+            heightNormAttr[i] = hNorm;
+            // 从树顶星辰位置螺旋展开整棵树
+            introPos[i * 3] = (Math.random() - 0.5) * 0.4;
+            introPos[i * 3 + 1] = H * 0.5 + 0.48;
+            introPos[i * 3 + 2] = (Math.random() - 0.5) * 0.4;
 
             const randC = Math.random();
             let col = cIceCyan;
@@ -1354,6 +1369,7 @@
         geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
         geo.setAttribute('aSpeed', new THREE.BufferAttribute(speeds, 1));
         geo.setAttribute('aIsRibbon', new THREE.BufferAttribute(isRibbonAttr, 1));
+        geo.setAttribute('aHeightNorm', new THREE.BufferAttribute(heightNormAttr, 1));
         return geo;
       }
 
@@ -1945,6 +1961,7 @@
       function openPhotoModal(item) {
         selectedOrnamentId = item.id;
         modalPhotoImg.src = item.dataUrl;
+        photoModal.dataset.openedAt = String(performance.now());
         photoModal.classList.add('show');
       }
       function closePhotoModal() {
@@ -1952,7 +1969,7 @@
         selectedOrnamentId = null;
       }
       btnClosePhoto.addEventListener('click', closePhotoModal);
-      photoModal.addEventListener('click', (e) => { if (e.target === photoModal) closePhotoModal(); });
+      photoModal.addEventListener('click', (e) => { if (e.target === photoModal && performance.now() - Number(photoModal.dataset.openedAt || 0) > 400) closePhotoModal(); });
       btnRemovePhoto.addEventListener('click', () => {
         if (!selectedOrnamentId) return;
         const idx = ornaments.findIndex((o) => o.id === selectedOrnamentId);
@@ -2057,7 +2074,7 @@
 
       // 礼物盒弹窗
       btnCloseGift.addEventListener('click', () => giftModal.classList.remove('show'));
-      giftModal.addEventListener('click', (e) => { if (e.target === giftModal) giftModal.classList.remove('show'); });
+      giftModal.addEventListener('click', (e) => { if (e.target === giftModal && performance.now() - Number(giftModal.dataset.openedAt || 0) > 400) giftModal.classList.remove('show'); });
       btnGiftWrite.addEventListener('click', () => {
         giftModal.classList.remove('show');
         blessingModal.classList.add('show');
@@ -2231,6 +2248,7 @@
         // 2. 检测树下礼物盒
         const giftHits = raycaster.intersectObjects(giftBox.clickables, false);
         if (giftHits.length > 0) {
+          giftModal.dataset.openedAt = String(performance.now());
           giftModal.classList.add('show');
           return true;
         }
@@ -2333,44 +2351,65 @@
       const streak = { heart: 0, ok: 0, thumb: 0, victory: 0 };
       let pinchStartTime = 0;
       let wasPinching = false;
+      let smoothedMulti = [];
 
       function dist2D(a, b) {
         return Math.hypot(a.x - b.x, a.y - b.y);
       }
 
+      function smoothLandmarks(rawMulti) {
+        if (!rawMulti || !rawMulti.length) {
+          smoothedMulti = [];
+          return [];
+        }
+        const alpha = 0.48;
+        smoothedMulti = rawMulti.map((hand, hIdx) => {
+          const prev = smoothedMulti[hIdx];
+          if (!prev || prev.length !== hand.length) {
+            return hand.map((p) => ({ x: p.x, y: p.y, z: p.z || 0 }));
+          }
+          return hand.map((p, i) => ({
+            x: prev[i].x + (p.x - prev[i].x) * alpha,
+            y: prev[i].y + (p.y - prev[i].y) * alpha,
+            z: prev[i].z + ((p.z || 0) - prev[i].z) * alpha
+          }));
+        });
+        return smoothedMulti;
+      }
+
       function analyzeSingleHand(lm) {
         const wrist = lm[0];
-        const palmScale = Math.max(0.03, dist2D(wrist, lm[9]));
+        const palmScale = Math.max(0.035, dist2D(wrist, lm[9]));
 
-        const isExtended = (tipIdx, pipIdx) =>
-          dist2D(wrist, lm[tipIdx]) > dist2D(wrist, lm[pipIdx]) * 1.12 &&
-          dist2D(wrist, lm[tipIdx]) / palmScale > 1.38;
+        const isExtended = (tipIdx, pipIdx, mcpIdx) =>
+          dist2D(wrist, lm[tipIdx]) > dist2D(wrist, lm[pipIdx]) * 1.16 &&
+          dist2D(lm[mcpIdx], lm[tipIdx]) > dist2D(lm[mcpIdx], lm[pipIdx]) * 1.12;
 
-        const indexExt = isExtended(8, 6);
-        const middleExt = isExtended(12, 10);
-        const ringExt = isExtended(16, 14);
-        const pinkyExt = isExtended(20, 18);
+        const indexExt = isExtended(8, 6, 5);
+        const middleExt = isExtended(12, 10, 9);
+        const ringExt = isExtended(16, 14, 13);
+        const pinkyExt = isExtended(20, 18, 17);
 
         const pinchDist = dist2D(lm[4], lm[8]) / palmScale;
-        const thumbUp =
-          lm[4].y < lm[3].y - 0.025 &&
-          lm[3].y < lm[2].y &&
-          !indexExt && !middleExt && !ringExt && !pinkyExt;
+        const thumbExt = dist2D(wrist, lm[4]) / palmScale > 1.08 && lm[4].y < lm[3].y - 0.02;
+        const thumbUp = thumbExt && !indexExt && !middleExt && !ringExt && !pinkyExt;
 
-        // 单手比心：拇指尖与食指尖交叉紧靠，其余三指收拢
-        const singleHeart = pinchDist < 0.34 && !middleExt && !ringExt && !pinkyExt && lm[4].y > lm[6].y - 0.04;
-        // OK 手势：拇指食指成环 + 中指无名指小指伸直
-        const isOK = pinchDist < 0.44 && middleExt && ringExt && pinkyExt;
-        // 捏合：拇指与食指捏住，但不是 OK
-        const isPinch = pinchDist < 0.42 && !isOK;
-        // 比耶：食指和中指伸直，无名指和小指收拢
-        const isVictory = indexExt && middleExt && !ringExt && !pinkyExt;
+        // OK 手势：拇指食指靠近成环 + 其余至少两指伸直
+        const otherExtCount = (middleExt ? 1 : 0) + (ringExt ? 1 : 0) + (pinkyExt ? 1 : 0);
+        const isOK = pinchDist < 0.45 && otherExtCount >= 2;
+        // 捏合：拇指与食指捏住（非 OK）
+        const isPinch = pinchDist < 0.38 && !isOK;
+        // 比耶：食指和中指伸直且张开成 V 字，无名指和小指收拢
+        const vSpread = dist2D(lm[8], lm[12]) / palmScale > 0.32;
+        const isVictory = indexExt && middleExt && vSpread && !ringExt && !pinkyExt;
+        // 单手比心：食指与拇指交叉靠近，且无挂饰捏合冲突
+        const singleHeart = pinchDist < 0.32 && !middleExt && !ringExt && !pinkyExt && lm[4].y > lm[6].y - 0.03;
         // 仅食指伸出（指尖光标模式）
         const isPointing = indexExt && !middleExt && !ringExt && !pinkyExt && !isPinch;
 
-        const avgRatio = ([8, 12, 16, 20].reduce((s, idx) => s + dist2D(wrist, lm[idx]) / palmScale, 0)) / 4;
-        const isOpenPalm = avgRatio > 1.65;
-        const isFist = avgRatio < 1.12;
+        const avgRatio = ([8, 12, 16, 20].reduce((sum, idx) => sum + dist2D(wrist, lm[idx]) / palmScale, 0)) / 4;
+        const isOpenPalm = avgRatio > 1.62 && otherExtCount >= 2;
+        const isFist = avgRatio < 1.16 && !thumbUp;
 
         return { palmScale, indexExt, isOK, isPinch, isVictory, isPointing, thumbUp, singleHeart, isOpenPalm, isFist };
       }
@@ -2416,7 +2455,8 @@
         isProcessingFrame = false;
         if (!gestureEnabled) return;
 
-        const multi = results && results.multiHandLandmarks;
+        const rawMulti = results && results.multiHandLandmarks;
+        const multi = smoothLandmarks(rawMulti);
         if (!multi || multi.length === 0) {
           drawHandSkeleton(null);
           handRotationSpeed = 0;
@@ -2444,7 +2484,7 @@
           const indexClose = dist2D(lm1[8], lm2[8]) < 0.12;
           if (thumbsClose && indexClose) {
             streak.heart++;
-            if (streak.heart >= 4 && now - cooldowns.heart > 3800) {
+            if (streak.heart >= 3 && now - cooldowns.heart > 3800) {
               triggerHeartMorph();
               cooldowns.heart = now;
             }
@@ -2531,7 +2571,7 @@
         // 3. 离散功能手势（带防抖与冷却）
         if (f.isOK) {
           streak.ok++;
-          if (streak.ok >= 5 && now - cooldowns.ok > 1800) {
+          if (streak.ok >= 3 && now - cooldowns.ok > 1800) {
             switchTheme();
             cooldowns.ok = now;
             streak.ok = 0;
@@ -2542,7 +2582,7 @@
 
         if (f.thumbUp) {
           streak.thumb++;
-          if (streak.thumb >= 5 && now - cooldowns.thumb > 1600) {
+          if (streak.thumb >= 3 && now - cooldowns.thumb > 1600) {
             spawnTopFirework();
             cooldowns.thumb = now;
             streak.thumb = 0;
@@ -2553,7 +2593,7 @@
 
         if (f.isVictory) {
           streak.victory++;
-          if (streak.victory >= 5 && now - cooldowns.victory > 4200) {
+          if (streak.victory >= 3 && now - cooldowns.victory > 4200) {
             startSnapCountdown();
             cooldowns.victory = now;
             streak.victory = 0;
@@ -2564,7 +2604,7 @@
 
         if (f.singleHeart) {
           streak.heart++;
-          if (streak.heart >= 5 && now - cooldowns.heart > 3800) {
+          if (streak.heart >= 3 && now - cooldowns.heart > 3800) {
             triggerHeartMorph();
             cooldowns.heart = now;
             streak.heart = 0;
@@ -2577,7 +2617,7 @@
         const palmCenterX = lm[9].x;
         if (lastHandX !== null) {
           const deltaX = palmCenterX - lastHandX;
-          if (Math.abs(deltaX) > 0.004) targetRotY -= deltaX * 5.2;
+          if (Math.abs(deltaX) > 0.007) targetRotY -= Math.max(-0.22, Math.min(0.22, deltaX * 4.8));
         }
         lastHandX = palmCenterX;
         const offsetFromCenter = palmCenterX - 0.5;
@@ -2621,7 +2661,7 @@
 
         try {
           handStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
+            video: { facingMode: 'user', width: { ideal: 256 }, height: { ideal: 192 } },
             audio: false
           });
           gestureVideo.srcObject = handStream;
@@ -2634,17 +2674,19 @@
             handsInstance.setOptions({
               maxNumHands: 2,
               modelComplexity: 0,
-              minDetectionConfidence: 0.6,
-              minTrackingConfidence: 0.55
+              minDetectionConfidence: 0.65,
+              minTrackingConfidence: 0.6
             });
             handsInstance.onResults(onHandResults);
           }
 
-          showToast('✋ 双手/单手隔空手势已开启（全程本地识别）');
+          showToast('✋ 隔空手势已开启（已启用节能平滑识别）');
 
-          const processLoop = async () => {
+          let lastInferTime = 0;
+          const processLoop = async (ts) => {
             if (!gestureEnabled) return;
-            if (gestureVideo.readyState >= 2 && !isProcessingFrame) {
+            if (gestureVideo.readyState >= 2 && !isProcessingFrame && ts - lastInferTime >= 58) {
+              lastInferTime = ts;
               isProcessingFrame = true;
               try {
                 await handsInstance.send({ image: gestureVideo });
@@ -2711,13 +2753,15 @@
 
         // 主题色平滑过渡（lerp）
         const targetTheme = THEMES[currentThemeIdx];
-        const lerpRate = Math.min(1, dt * 3.8);
+        const lerpRate = Math.min(1, dt * 5.2);
         liveTheme.treeTint.lerp(targetTheme.treeTint, lerpRate);
+        liveTheme.treeSecondary.lerp(targetTheme.treeSecondary, lerpRate);
         liveTheme.ribbonColor.lerp(targetTheme.ribbonColor, lerpRate);
         liveTheme.snowColor.lerp(targetTheme.snowColor, lerpRate);
         liveTheme.topperColor.lerp(targetTheme.topperColor, lerpRate);
         liveTheme.auroraA.lerp(targetTheme.auroraA, lerpRate);
         liveTheme.auroraB.lerp(targetTheme.auroraB, lerpRate);
+        topper.mainMat.color.copy(liveTheme.topperColor).lerp(new THREE.Color('#ffffff'), 0.45);
 
         // 飘雪风力平滑过渡
         snowUniforms.uSnowSpeed.value += (targetSnowSpeed - snowUniforms.uSnowSpeed.value) * 0.06;
@@ -2728,25 +2772,38 @@
         audioPulse *= Math.pow(0.06, dt);
         sharedUniforms.uAudioPulse.value = audioPulse;
 
-        // 1. 开场动画（3 秒）
+        // 1. 精致开场动画：星星划过弧线跃入树顶 -> 从顶向下螺旋展开整棵树
+        const apexY = CONFIG.treeHeight * 0.5 + 0.52;
         if (!introFinished) {
           introTime += dt;
-          const rawIntro = Math.min(1, introTime / (CONFIG.introDuration * 0.78));
-          sharedUniforms.uIntro.value = easeOutCubic(rawIntro);
 
-          const topperPhase = Math.max(0, Math.min(1, (introTime - 1.95) / 0.9));
-          const topperEase = easeOutCubic(topperPhase);
-          topper.mainMat.opacity = topperEase * 0.96;
-          topper.haloMat.opacity = topperEase * 0.62;
-          topper.coreMat.opacity = topperEase * 0.78;
-          topper.group.scale.setScalar(0.3 + 0.7 * topperEase);
+          // 阶段 A (0 ~ 1.05s)：星星从左上方天空划弧跃入树顶
+          const starFlyT = Math.min(1, introTime / 1.05);
+          const starEase = easeOutCubic(starFlyT);
+          const arcY = Math.sin(starFlyT * Math.PI) * 2.4;
+          topper.group.position.set(
+            (1 - starEase) * -6.5,
+            apexY + (1 - starEase) * 5.8 + arcY,
+            (1 - starEase) * 5.5
+          );
+          const starPop = starFlyT < 0.85 ? 0.55 + 0.55 * starEase : 1.0 + 0.16 * Math.sin(((starFlyT - 0.85) / 0.15) * Math.PI);
+          topper.group.scale.setScalar(starPop);
+          topper.mainMat.opacity = Math.min(1, starFlyT * 2.2) * 0.98;
+          topper.haloMat.opacity = Math.min(1, starFlyT * 1.8) * 0.68;
+          topper.coreMat.opacity = Math.min(1, starFlyT * 2.0) * 0.85;
 
-          if (introTime >= 2.15 && !merryTitleEl.classList.contains('visible')) {
+          // 阶段 B (1.0s ~ 2.75s)：星星落位后，整棵树从顶部星辰向下螺旋展开
+          const treePhase = Math.max(0, Math.min(1, (introTime - 1.0) / 1.75));
+          sharedUniforms.uIntro.value = easeOutCubic(treePhase);
+
+          // 阶段 C (2.45s ~ 3.4s)：花体文字渐显
+          if (introTime >= 2.45 && !merryTitleEl.classList.contains('visible')) {
             merryTitleEl.classList.add('visible');
           }
           if (introTime >= CONFIG.introDuration) {
             introFinished = true;
             sharedUniforms.uIntro.value = 1;
+            topper.group.position.set(0, apexY, 0);
             topper.group.scale.setScalar(1);
             hintPillEl.classList.add('visible');
             setTimeout(() => hintPillEl.classList.remove('visible'), 5500);
