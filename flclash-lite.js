@@ -11,7 +11,7 @@ function main(config) {
     url, path: "./ruleset/" + name + ".mrs"
   });
   const geo = (kind, name) =>
-    "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geo/" + kind + "/" + name + ".mrs";
+    "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/" + kind + "/" + name + ".mrs";
 
   config.dns = {
     enable: true,
