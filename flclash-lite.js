@@ -22,7 +22,7 @@ function main(config) {
     "default-nameserver": ["223.5.5.5", "119.29.29.29"],
     nameserver: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
     "nameserver-policy": {
-      "geosite:cn,apple-cn,microsoft-cn,games-cn": [
+      "geosite:cn,apple-cn": [
         "https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
       "geosite:geolocation-!cn": [
         "https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query"]
@@ -39,8 +39,6 @@ function main(config) {
   config["rule-providers"] = {
     private:     rs("private", "ipcidr", geo("geoip", "private")),
     "apple-cn":     rs("apple-cn", "domain", geo("geosite", "apple-cn")),
-    "microsoft-cn": rs("microsoft-cn", "domain", geo("geosite", "microsoft-cn")),
-    "games-cn":     rs("games-cn", "domain", geo("geosite", "games-cn")),
     cn:          rs("cn", "domain", geo("geosite", "cn")),
     cnip:        rs("cnip", "ipcidr", geo("geoip", "cn"))
   };
@@ -48,8 +46,6 @@ function main(config) {
   config.rules = [
     "RULE-SET,private,DIRECT,no-resolve",
     "RULE-SET,apple-cn,国内直连",
-    "RULE-SET,microsoft-cn,国内直连",
-    "RULE-SET,games-cn,国内直连",
     "RULE-SET,cn,国内直连",
     "RULE-SET,cnip,国内直连",
     "MATCH,节点选择"
