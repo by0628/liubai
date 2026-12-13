@@ -1,0 +1,12 @@
+{
+  "name": "cf-node",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "node.aurevny.xyz.ci",
+      "custom_domain": true
+    }
+  ]
+}
