@@ -576,6 +576,7 @@
     </div>
     <div class="controls-row">
       <button type="button" class="glass-btn" id="btn-blessing">💌 写祝福</button>
+      <button type="button" class="glass-btn" id="btn-notes">📝 留言墙</button>
       <button type="button" class="glass-btn" id="btn-snap">📸 截图</button>
       <button type="button" class="glass-btn" id="btn-replay">重播</button>
       <button type="button" class="glass-btn icon-only-btn" id="btn-sound" title="冰晶八音盒" aria-pressed="false">🔇</button>
@@ -640,6 +641,21 @@
   </div>
 
   <!-- 树下发光礼物盒祝福卡片弹窗 -->
+  
+  <!-- 留言墙弹窗（后端存储） -->
+  <div class="modal-backdrop" id="notes-modal">
+    <div class="glass-dialog">
+      <h2>📝 留言墙</h2>
+      <p class="desc">照片和文字都存在后端，每次打开自动挂回树上。上传需要口令（和留白同一个）。</p>
+      <div id="notes-list" style="max-height:38vh;overflow-y:auto;text-align:left;margin:10px 0;"></div>
+      <textarea class="glass-textarea" id="input-note" maxlength="500" placeholder="写一句想留的话…"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="glass-btn" id="btn-close-notes">关闭</button>
+        <button type="button" class="glass-btn active-theme" id="btn-add-note">挂到树上</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="gift-modal">
     <div class="glass-dialog">
       <h2>🎁 来自圣诞树的惊喜</h2>
@@ -1918,34 +1934,137 @@
         });
       }
 
-      function addPhotoOrnament(file) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const dataUrl = e.target.result;
-          const img = new Image();
-          img.onload = () => {
-            const tex = createOrnamentTexture(img);
-            const sprite = new THREE.Sprite(
-              new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 1, depthWrite: false })
-            );
-            sprite.scale.set(0.95, 0.95, 1);
-            const id = 'orn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-            sprite.userData.ornamentId = id;
-            ornaments.push({
-              id,
-              sprite,
-              dataUrl,
-              treePos: new THREE.Vector3(),
-              scatterPos: new THREE.Vector3()
-            });
-            treeGroup.add(sprite);
-            repositionOrnaments();
-            showToast(`已挂上第 ${ornaments.length} 张照片挂饰 ✨`);
-          };
-          img.src = dataUrl;
-        };
-        reader.readAsDataURL(file);
+      /* ===== 后端存储（Netlify Blobs，口令与留白相同） ===== */
+      const NOEL_API = location.hostname.endsWith('netlify.app')
+        ? '/noel-api'
+        : 'https://harmonious-fenglisu-95c216.netlify.app/noel-api';
+      function getNoelPass() {
+        let pass = localStorage.getItem('noelPass') || '';
+        if (!pass) {
+          pass = prompt('输入上传口令（和留白同一个，取消则只挂本地不保存）') || '';
+          if (pass) localStorage.setItem('noelPass', pass);
+        }
+        return pass;
       }
+      function mountOrnament(dataUrl, serverId) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const tex = createOrnamentTexture(img);
+          const sprite = new THREE.Sprite(
+            new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 1, depthWrite: false })
+          );
+          sprite.scale.set(0.95, 0.95, 1);
+          const id = serverId || ('orn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7));
+          sprite.userData.ornamentId = id;
+          ornaments.push({ id, sprite, dataUrl, serverId: serverId || null,
+            treePos: new THREE.Vector3(), scatterPos: new THREE.Vector3() });
+          treeGroup.add(sprite);
+          repositionOrnaments();
+        };
+        img.src = dataUrl;
+      }
+      function compressToDataUrl(file) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          const url = URL.createObjectURL(file);
+          img.onload = () => {
+            const max = 1280;
+            const scale = Math.min(1, max / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+            resolve(c.toDataURL('image/jpeg', 0.82));
+          };
+          img.src = url;
+        });
+      }
+      async function addPhotoOrnament(file) {
+        const dataUrl = await compressToDataUrl(file);
+        const pass = getNoelPass();
+        if (!pass) { mountOrnament(dataUrl, null); showToast('已挂上（仅本地，刷新就没）'); return; }
+        try {
+          const r = await fetch(NOEL_API + '/photo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Author-Pass': pass },
+            body: JSON.stringify({ dataUrl })
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error || '上传失败');
+          mountOrnament(dataUrl, d.entry.id);
+          showToast('已存到后端，下次打开还在 ✨');
+        } catch (e) {
+          if (String(e.message).includes('口令')) localStorage.removeItem('noelPass');
+          mountOrnament(dataUrl, null);
+          showToast('后端没存上（' + e.message + '），先挂本地');
+        }
+      }
+      async function loadNoelEntries() {
+        try {
+          const r = await fetch(NOEL_API + '/list');
+          const d = await r.json();
+          (d.entries || []).forEach((e) => {
+            if (e.type === 'photo') mountOrnament(NOEL_API + '/photo/' + e.id, e.id);
+          });
+          window.__noelTexts = (d.entries || []).filter((e) => e.type === 'text');
+          renderNotes();
+        } catch (e) { /* 后端不可达时静默 */ }
+      }
+      function renderNotes() {
+        const list = document.getElementById('notes-list');
+        if (!list) return;
+        const texts = window.__noelTexts || [];
+        list.innerHTML = texts.length ? '' : '<p class="desc">还没有留言，写第一句吧。</p>';
+        texts.forEach((e) => {
+          const div = document.createElement('div');
+          div.style.cssText = 'padding:8px 10px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:8px;';
+          const span = document.createElement('span');
+          span.textContent = e.text;
+          const del = document.createElement('button');
+          del.textContent = '删';
+          del.className = 'glass-btn';
+          del.onclick = async () => {
+            const pass = getNoelPass(); if (!pass) return;
+            const r = await fetch(NOEL_API + '/entry/' + e.id, { method: 'DELETE', headers: { 'X-Author-Pass': pass } });
+            if (r.ok) { window.__noelTexts = texts.filter((x) => x.id !== e.id); renderNotes(); showToast('已删除'); }
+            else showToast('删除失败，口令可能不对');
+          };
+          div.append(span, del);
+          list.appendChild(div);
+        });
+      }
+      document.getElementById('btn-notes').addEventListener('click', () => {
+        renderNotes();
+        document.getElementById('notes-modal').classList.add('show');
+      });
+      document.getElementById('btn-close-notes').addEventListener('click', () => {
+        document.getElementById('notes-modal').classList.remove('show');
+      });
+      document.getElementById('btn-add-note').addEventListener('click', async () => {
+        const ta = document.getElementById('input-note');
+        const text = ta.value.trim();
+        if (!text) { showToast('先写点什么'); return; }
+        const pass = getNoelPass(); if (!pass) return;
+        try {
+          const r = await fetch(NOEL_API + '/text', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Author-Pass': pass },
+            body: JSON.stringify({ text })
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error || '保存失败');
+          (window.__noelTexts = window.__noelTexts || []).push(d.entry);
+          ta.value = '';
+          renderNotes();
+          showToast('留言已存到后端 ✨');
+        } catch (e) {
+          if (String(e.message).includes('口令')) localStorage.removeItem('noelPass');
+          showToast('没存上：' + e.message);
+        }
+      });
+      loadNoelEntries();
 
       btnAddPhoto.addEventListener('click', () => {
         photoInput.value = '';
@@ -1980,7 +2099,13 @@
           removed.sprite.material.dispose();
           ornaments.splice(idx, 1);
           repositionOrnaments();
-          showToast('已移除该照片挂饰');
+          if (removed.serverId) {
+            const pass = getNoelPass();
+            if (pass) fetch(NOEL_API + '/entry/' + removed.serverId, { method: 'DELETE', headers: { 'X-Author-Pass': pass } })
+              .then((r) => showToast(r.ok ? '已从后端删除' : '本地已移除，后端删除失败'))
+              .catch(() => showToast('本地已移除，后端删除失败'));
+            else showToast('已移除（后端那份还在）');
+          } else showToast('已移除该照片挂饰');
         }
         closePhotoModal();
       });
