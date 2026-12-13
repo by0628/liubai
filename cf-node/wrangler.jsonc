@@ -2,17 +2,5 @@
   "name": "cf-node",
   "main": "worker.js",
   "compatibility_date": "2025-09-01",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
-  "workers_dev": true,
-  "observability": {
-    "enabled": true
-  },
-  "routes": [
-    {
-      "pattern": "node.aurevny.xyz.ci",
-      "custom_domain": true
-    }
-  ]
+  "workers_dev": true
 }
