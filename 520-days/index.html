@@ -43,7 +43,7 @@
         window.STORY_CONFIG = {
             title: "第五百二十天",
 
-            nicknameA: "ME",
+            nicknameA: "chb",
             nicknameB: "cyq",
 
             startDate: "2026-12-18",
@@ -7117,5 +7117,35 @@
 
     })();
     </script>
+
+
+<section id="guestbook" style="max-width:640px;margin:0 auto;padding:80px 24px 120px;color:#e8e4da;font-family:inherit">
+<h2 style="text-align:center;font-weight:400;letter-spacing:.3em;font-size:20px;margin-bottom:8px">留 言</h2>
+<p style="text-align:center;opacity:.55;font-size:13px;margin-bottom:32px">给我们留一句话吧</p>
+<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:36px">
+<input id="gb-name" maxlength="20" placeholder="你的名字" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;color:inherit;font-size:15px;outline:none">
+<textarea id="gb-text" maxlength="300" rows="3" placeholder="写点什么……" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;color:inherit;font-size:15px;outline:none;resize:none"></textarea>
+<button id="gb-send" style="background:rgba(215,194,155,.18);border:1px solid rgba(215,194,155,.5);color:#ead9b8;border-radius:999px;padding:12px;font-size:15px;cursor:pointer">留 下 祝 福</button>
+</div>
+<div id="gb-list" style="display:flex;flex-direction:column;gap:14px"></div>
+</section>
+<script>
+(function(){
+ const list=document.getElementById('gb-list');
+ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const render=es=>{list.innerHTML=es.length?es.map(e=>'<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 18px"><div style="display:flex;justify-content:space-between;opacity:.6;font-size:12px;margin-bottom:6px"><span>'+esc(e.name)+'</span><span>'+new Date(e.ts).toLocaleDateString('zh-CN')+'</span></div><div style="line-height:1.7;font-size:15px">'+esc(e.text)+'</div></div>').join(''):'<p style="text-align:center;opacity:.45;font-size:13px">还没有留言，来做第一个吧</p>';};
+ const load=()=>fetch('/520-api/list').then(r=>r.json()).then(d=>render(d.entries||[])).catch(()=>{});
+ load();
+ document.getElementById('gb-send').onclick=function(){
+  const name=document.getElementById('gb-name').value.trim(),text=document.getElementById('gb-text').value.trim();
+  if(!text){alert('先写点什么吧');return;}
+  this.disabled=true;this.textContent='发送中……';
+  fetch('/520-api/post',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,text})})
+   .then(r=>r.json()).then(d=>{if(d.error)alert(d.error);else{document.getElementById('gb-text').value='';load();}})
+   .catch(()=>alert('发送失败，再试一次'))
+   .finally(()=>{this.disabled=false;this.textContent='留 下 祝 福';});
+ };
+})();
+</script>
 </body>
 </html>
