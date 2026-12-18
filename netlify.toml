@@ -10,3 +10,8 @@
   from = "/noel-api/*"
   to = "/.netlify/functions/noel/:splat"
   status = 200
+
+[[redirects]]
+  from = "/520-api/*"
+  to = "/.netlify/functions/days520/:splat"
+  status = 200
