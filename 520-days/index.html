@@ -39,8 +39,8 @@ window.STORY_CONFIG = {
     particleFPS: 20,
 
     guestbook: {
-        list: "/520-api/list",
-        post: "/520-api/post"
+        list: "https://ehpskwavpqdwzzasykoy.supabase.co/rest/v1/days520_messages?select=name,text,created_at&order=created_at.desc&limit=200",
+        post: "https://ehpskwavpqdwzzasykoy.supabase.co/rest/v1/days520_messages"
     },
 
     copy: {
@@ -6115,11 +6115,13 @@ async function api(path,options={}){
 
         const response = await fetch(path,{
             ...options,
+            headers:{...(options.headers||{}),"apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVocHNrd2F2cHFkd3p6YXN5a295Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3Mzk0OTQsImV4cCI6MjExMDMxNTQ5NH0.OZsJIygLKjpzMZl5VrE_a9IWlZRwnx6Rz82GAn_vjgU","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVocHNrd2F2cHFkd3p6YXN5a295Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3Mzk0OTQsImV4cCI6MjExMDMxNTQ5NH0.OZsJIygLKjpzMZl5VrE_a9IWlZRwnx6Rz82GAn_vjgU","Prefer":"return=representation"},
             cache:"no-store",
             signal:controller.signal
         });
 
-        const data = await response.json();
+        let data = await response.json().catch(()=>({}));
+        if(Array.isArray(data)) data = {entries:data.map(e=>({name:e.name,text:e.text,ts:e.created_at}))};
 
         if(!response.ok || !data || data.error){
 
