@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>初四历史期末题库</title>
+<style>
+:root{--bg:#f4efe4;--surface:#fdfaf3;--sunk:#f0e9da;--ink:#23201b;--mute:#7a7163;--line:#e2d8c4;--accent:#9e3b2c;--on-accent:#fff8f0;--ok:#2f6b4a;--ok-bg:#e4efe2;--no:#a8382c;--no-bg:#f7e2dc;--shadow:0 1px 2px #5a46200f,0 12px 32px -18px #5a462045;
+--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141311;--surface:#1d1b18;--sunk:#252220;--ink:#ece5d8;--mute:#9d9485;--line:#35312b;--accent:#d9785f;--on-accent:#1c0f0a;--ok:#8fcca4;--ok-bg:#1c2e22;--no:#f0998a;--no-bg:#38201c;--shadow:0 12px 32px -18px #000}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+.head{max-width:728px;margin:0 auto}
+h1{font-family:var(--serif);font-size:22px;font-weight:900;letter-spacing:.08em;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h1::before{content:"史";display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--accent);color:var(--on-accent);font-size:17px;letter-spacing:0;flex:none}
+.sub{font-size:12px;color:var(--mute);line-height:1.6}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:6px}
+button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 2px 9px;font-size:13px;color:var(--mute);white-space:nowrap}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+main{max-width:760px;margin:0 auto;padding:14px 16px calc(80px + env(safe-area-inset-bottom))}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar button{padding:6px 12px;font-size:13px;border-radius:99px;background:none}
+.prog{height:3px;background:var(--line);border-radius:99px;overflow:hidden;margin:2px 0 14px}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.qno{font-family:var(--serif);color:var(--accent);font-size:14px;font-weight:700;letter-spacing:.08em}
+.q{font-family:var(--serif);font-size:18px;line-height:1.8;margin:10px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;border-radius:12px;padding:13px 14px 13px 12px;margin:10px 0;line-height:1.6;font-size:15px;background:transparent}
+@media (hover:hover){.opt:hover{border-color:var(--accent)}}
+.opt b{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-top:-1px;border-radius:50%;border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+.opt.right b{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.opt.wrong b{background:var(--no);border-color:var(--no);color:var(--surface)}
+.opt.dim{opacity:.45}
+.ans{display:none;margin-top:14px;padding:14px 16px;border-radius:4px 12px 12px 4px;background:var(--sunk);border-left:3px solid var(--accent);line-height:1.85;white-space:pre-wrap;font-size:15px}
+.ans.show{display:block}
+.reveal{width:100%;padding:12px;border-style:dashed;color:var(--accent)}
+.nav,.mark{display:flex;gap:10px;margin-top:16px}
+.nav button,.mark button{flex:1;padding:13px 8px;border-radius:12px;font-size:15px}
+.primary,.mark button:first-child{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.bigtitle{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.6}
+.done{color:var(--ok)}.todo{color:var(--mute)}
+.listitem{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}
+.listitem>b{color:var(--ok)}
+.small{font-size:12.5px;color:var(--mute);line-height:1.7}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="head"><h1>初四历史期末题库</h1><div class="sub" id="stat"></div>
+<div class="tabs">
+<button data-tab="choice" class="on">选择题随机刷</button>
+<button data-tab="big">大题随机抽</button>
+<button data-tab="cards">知识点随机背</button>
+<button data-tab="wrong">错题本</button>
+</div></div></header>
+<main id="main"></main>
+<script>
+const DATA={"choice": [{"n": 1, "q": "观察示意图：农业和畜牧业起源→剩余产品和私有财产出现→阶级出现→①。图中①处应填入的内容是", "opts": ["国家产生", "社会分工", "商品经济发展", "生产力发展"], "a": "A"}, {"n": 2, "q": "某同学学习“文明起源”时画出结构示意图：生产力进步→私有制产生→①→上层掌握公共权力/下层被统治→国家产生。下列选项可以填入①处的是", "opts": ["共同劳动，成果共享", "贫富分化，阶级出现", "磨制石器，农耕兴起", "生产发展，人类起源"], "a": "B"}, {"n": 3, "q": "绘制历史思维导图可以构建知识体系、提升思维能力和激发学习兴趣。老师绘制的导图：农业起源和发展⇒食物来源稳定⇒部分劳动力脱离土地从事其他行业⇒生产力进一步发展⇒出现剩余产品⇒阶级分化、贫富分化⇒国家产生，进入文明社会。对此解读正确的是", "opts": ["人类从古猿演化而来", "直立行走是推动原始人类进入文明社会的原因", "劳动力增多为古代文明社会的形成奠定了重要基础", "私有制、阶级和国家的产生是进入文明社会的重要标志"], "a": "D"}, {"n": 4, "q": "关于生产力、私有制、贫富分化、阶级和国家的产生，按因果关系排列正确的是", "opts": ["生产力的发展→贫富分化的加剧→私有制的确立→阶级和国家的产生", "私有制的确立→生产力的发展→贫富分化的加剧→阶级和国家的产生", "生产力的发展→私有制的确立→贫富分化的加剧→阶级和国家的产生", "私有制的确立→贫富分化的加剧→生产力的发展→阶级和国家的产生"], "a": "C"}, {"n": 5, "q": "小明复习“西欧封建社会的发展变化”绘制示意图，分支有：封君封臣制、西欧庄园生活、基督教的传播、▲。图中“▲”处应该填写的内容是", "opts": ["伯里克利改革", "欧洲城市和大学的兴起", "伊斯兰教诞生", "独具特色的拜占庭文化"], "a": "B"}, {"n": 6, "q": "“城市运动比其他中世纪运动更明显地标志着中世纪时代的消逝和近代的开端。”下列能为此观点提供支撑的史实是", "opts": ["农业技术提高、商业贸易发展、人口增长等", "城市居民采取金钱赎买、武力斗争的方式争取自治", "国王给封建主领地上的城市颁发“特许状”", "市民阶层逐渐形成，出现早期的资产阶级"], "a": "D"}, {"n": 7, "q": "1158年，国王腓特烈一世颁布了《完全居住法》，规定：学者们免受地方官的司法审判，在特殊的案件中，任何被传唤出庭的学生都可以选择是由自己的教师审理，还是由主教审理。这反映出中世纪大学", "opts": ["完全摆脱教会干预", "学生教师权利一致", "自治权利有所保障", "课程设置完全自主"], "a": "C"}, {"n": 8, "q": "中世纪西欧城市的发展和工商业繁荣对当时社会产生了深远影响。以下属于“深远影响”的是", "opts": ["庄园的流行", "封君封臣制度形成", "大学的兴起", "资本主义制度确立"], "a": "C"}, {"n": 9, "q": "右图反映了12—15世纪欧洲大学数量的变化情况（大学数量逐世纪增多）。据此可知，当时欧洲", "opts": ["高等教育已全面普及", "大学兴起与发展状况", "庄园遍布于世界各地", "城市摆脱了神权影响"], "a": "B"}, {"n": 10, "q": "下图是中世纪时国王为封建主领地上的城市颁发的“特许状”。根据该“特许状”的内容可知，城市开展反封建斗争的主要目的是", "opts": ["获得国王保护", "获得城市自治权", "削弱割据势力", "摆脱国王的控制"], "a": "B"}, {"n": 11, "q": "市民采取各种手段从封建领主手中获得“特许状”，从此，城市市民不再承担封建义务，他们拥有自己立法和执行司法的权力。据此可知，中世纪西欧城市", "opts": ["促进了社会各阶层的流动", "只能通过赎买获得自治权", "取得了一定的自由与特权", "完全摆脱了封建领主控制"], "a": "C"}, {"n": 12, "q": "下表反映了《独立宣言》和美国1787年宪法的主要内容与缺陷。根据此表，下列对美国民主制度的解读最合理的是", "opts": ["进步性与局限性并存", "人民权利无法保障", "中央与地方矛盾重重", "种族矛盾不可消除"], "a": "A"}, {"n": 13, "q": "如图是某班同学绘制历史板报时拟定的各板块题目：第一板块英国资产阶级革命、第二板块美国独立战争、第三板块法国大革命。由此判断板报的主题是", "opts": ["封建时代亚洲文明的发展", "资本主义制度的初步确立", "早期殖民扩张运动的兴起", "封建时代欧洲文明的扩展"], "a": "B"}, {"n": 14, "q": "对下图（英国资产阶级革命—颁布《权利法案》；美国独立战争—发表《独立宣言》、制定1787年宪法；法国大革命—通过《人权宣言》、制定《拿破仑法典》）反映的学习主题概括最准确的是", "opts": ["欧洲迈入近代社会", "资本主义制度的初步确立", "殖民地人民的反抗", "资本主义制度的巩固扩展"], "a": "B"}, {"n": 15, "q": "早期的工厂一般都设在水流湍急的乡村而不是城市。后来，工厂可以设在远离河流的地方，工厂的规模也变得更大。工厂选址发生重大改变的主要原因是", "opts": ["哈格里夫斯发明珍妮纺纱机", "斯蒂芬森发明蒸汽机车", "瓦特蒸汽机的应用", "现代工厂制度最终确立"], "a": "C"}, {"n": 16, "q": "第一次工业革命极大地提高了生产力，创造出巨大的社会财富，人类社会进入", "opts": ["新石器时代", "蒸汽时代", "青铜时代", "黄金时代"], "a": "B"}, {"n": 17, "q": "下表展示了第一次工业革命期间英国棉纺织领域的部分新机器，它们共同作用是", "opts": ["提高棉纱生产效率", "动力来源更加稳定", "确立现代工厂制度", "推动交通领域变革"], "a": "A"}, {"n": 18, "q": "下图为工业革命时期英国一个工厂的规章制度（部分）：织工未得监工允许擅自离开车间者罚款三便士；任何在厂里的工人一经发现和别人说话、吹口哨或唱歌者，罚款六便士；任何织工在上班时间一经发现离开工作岗位，罚款六便士。由此可知，当时英国", "opts": ["纺织业快速发展", "工业化已经完成", "工厂制度的确立", "交通运输业革新"], "a": "C"}, {"n": 19, "q": "由以下两幅图片（15世纪初西欧致密制造手工工场、工业革命时期的棉纺织工厂）可知，与传统手工工场相比，工业革命时期工厂的一大变化是", "opts": ["机器生产代替手工生产", "社会分工更加细致", "参与劳动的工人增多", "阶级分化已经消除"], "a": "A"}, {"n": 20, "q": "马克思指出：“资产阶级在它的不到一百年的阶级统治中所创造的生产力，比过去一切时代所创造的全部生产力还要多，还要大。”材料评述的是工业革命的", "opts": ["原因", "背景", "过程", "影响"], "a": "D"}, {"n": 21, "q": "某历史著作中主要有“‘蒸汽时代’的来临”“清帝国的没落”“世界变得越来越小”等论述。此著作研究的主要史实最有可能是", "opts": ["新航路的开辟", "资本主义的发展", "瓜分中国的狂潮", "工业文明下的世界"], "a": "D"}, {"n": 22, "q": "恩格斯说：“当革命的风暴横扫整个法国的时候，英国正在进行一场比较平静、但是并不因此就显得缺乏力量的变革。”这句话", "opts": ["肯定了英国资产阶级革命的历史作用", "肯定了英国工业革命的历史作用", "赞扬法国大革命的作用", "谴责英、法两国对外进行殖民战争"], "a": "B"}, {"n": 23, "q": "19世纪初，欧洲工业化导致城市人口急剧增加，为了满足市民体育锻炼的场地需求，一些城市兴建了城市公园，促进了大众户外体育运动发展。19世纪中期，足球、网球等运动兴起并逐步形成了统一的运动规则。由此可知，体育运动的发展说明", "opts": ["政策决定社会流行风尚", "经济发展丰富人民生活", "工业革命促进经济发展", "思想解放推动社会进步"], "a": "B"}, {"n": 24, "q": "“19世纪后期，英国的有钱人以乘坐汽船游览泰晤士河为时尚。汽船在河中冒着呛人的浓烟；岸边工厂排放的污水，也使河水变得污浊不堪。”以上材料可用于研究", "opts": ["文艺复兴引发的社会变革", "新航路开辟后的世界面貌", "工业革命带来的环境问题", "人口过快增长带来的压力"], "a": "C"}, {"n": 25, "q": "法国思想家夏托布里昂（1768—1848年）曾说：“总有一天，人们会不理解为什么曾经有过一种社会秩序，在这个社会秩序中，有的人拥有千百万的收入，而有的人却连吃饭的钱也没有。”这段话旨在批判", "opts": ["新航路开辟后欧洲的殖民掠夺", "法国日益腐朽没落的封建制度", "工业革命导致严重的贫富分化", "俄国农奴制阻碍资本主义发展"], "a": "C"}, {"n": 26, "q": "1829年10月，在英国利物浦到曼彻斯特的雨山路段进行了一场火车机车竞速比赛，最终斯蒂芬森设计的火箭号夺冠。随后英国掀起建设铁路的狂潮，这表明", "opts": ["工业革命由此开始", "快速便利的交通时代到来", "现代工厂制度确立", "蒸汽动力最终替代了畜力"], "a": "B"}, {"n": 27, "q": "如图思维导图“?”处应为（?→资本主义制度的弊端暴露→欧洲三大工人运动→马克思主义的诞生）", "opts": ["近代自然科学产生", "国际政治格局变动", "资本主义制度扩展", "欧洲工业革命的发展"], "a": "D"}, {"n": 28, "q": "法国巴黎拉雪兹公墓的一堵墙上，镌刻着献给公社的死难者1871年5月21—28日的碑文，这是为了纪念", "opts": ["法国大革命", "第一国际", "拿破仑帝国", "巴黎公社"], "a": "D"}, {"n": 29, "q": "巴黎公社失败后马克思总结道：“工人们所具备的一个成功因素就是人数众多；但是只有当群众组织起来并为知识所指导时，人数众多才能起决定胜负的作用。”马克思意在说明", "opts": ["巴黎公社失败是由于缺少国际援助", "科学社会主义理论有待检验", "巴黎公社失败是由于工人数量不足", "工人运动需要科学理论指导"], "a": "D"}, {"n": 30, "q": "某同学在网上进行研究性学习时，在搜索栏输入：“1871年”“法国”“建立政权的第一次伟大尝试”等信息。他要搜索的历史事件是", "opts": ["“光荣革命”", "第一国际", "巴黎公社", "十月革命"], "a": "C"}, {"n": 31, "q": "某学校开展“看电影，学历史”活动。同学们观看《圣马丁：穿越安第斯山脉》《章西女王》《甘地传》等影片后，撰写的影评题目应是", "opts": ["资本主义制度的确立", "殖民地人民的反抗", "第二次工业革命成就", "资本主义经济发展"], "a": "B"}, {"n": 32, "q": "以下史料可用于研究（“我绝不放弃我的东西，谁敢占领我的章西，绝没有好下场”——章西女王；“坚定坚定再坚定，耐心耐心再耐心，我拉美大陆的解放者”——玻利瓦尔）", "opts": ["资本主义制度的确立", "殖民地人民的反抗", "第二次工业革命成就", "资本主义经济发展"], "a": "B"}, {"n": 33, "q": "如图为九年级某老师历史课上的板书（“解放者”玻利瓦尔、章西女王、独立运动、民族解放、印度民族大起义、拉丁美洲独立运动等）。下列选项中，最适合填写在图中空白处的是", "opts": ["殖民地人民的反抗斗争", "资本主义制度扩展", "国际共产主义运动的兴起", "世界殖民体系崩溃"], "a": "A"}, {"n": 34, "q": "某校九年级组织同学开展“评说历史人物”的主题学习活动，你认为下列历史人物事迹反映的共同主题是（玻利瓦尔、章西女王等）", "opts": ["殖民地人民的反抗斗争", "西欧经济和社会的发展", "封建时代的亚洲国家", "战后资本主义的新变化"], "a": "A"}, {"n": 35, "q": "下图是1970年英国发行的D系列1英镑纸币，其背面图案印有某位科学家肖像、开花的苹果树枝、手工制作的第一架反射式望远镜及万有引力定律相关元素。该纸币纪念的人物是", "opts": ["牛顿", "达尔文", "梵高", "贝多芬"], "a": "A"}, {"n": 36, "q": "新型冠状病毒肺炎疫情爆发以来，人类对生物学的认识逐步深入。历史上打破千百年来“上帝创造万物”的神创论，在生物科学领域掀起伟大革命的专著是", "opts": ["《天工开物》", "《物种起源》", "《农政全书》", "《自然哲学的数学原理》"], "a": "B"}, {"n": 37, "q": "1687年，牛顿的《自然哲学的数学原理》出版，物理学成为一门独立的学科。1859年，《物种起源》的出版，打破了千百年来“上帝创造万物”的神创论。上述材料说明了", "opts": ["希腊罗马古典文化的突出成就", "自然科学在近代社会发展中的作用", "文学巨匠在社会发展中的成就和作用", "革命领袖在历史转折关头的重大作用"], "a": "B"}, {"n": 38, "q": "他曾说过：“我试图写出整个法国社会的现实历史，拿破仑用武器要完成的事，我要用手上的笔来完成。”他也确实做到了这一点。以下能证明这一观点的是", "opts": ["巴尔扎克的《人间喜剧》", "托尔斯泰的《复活》", "贝·多芬的《英雄交响曲》", "莎士比亚的《罗密欧与朱丽叶》"], "a": "A"}, {"n": 39, "q": "追光文学巨匠，感知近代文化。下图（1828年出生于俄国、1869年出版《战争与和平》、1877年出版《安娜·卡列尼娜》、1899年出版《复活》、1910年逝世）所示内容对应的文学家是", "opts": ["巴尔扎克", "但丁", "莎士比亚", "列夫·托尔斯泰"], "a": "D"}, {"n": 40, "q": "科学文化促进人类社会进步繁荣。下列人物与成就搭配相符合的是", "opts": ["牛顿——生物进化论", "列夫·托尔斯泰——俄国革命的镜子", "贝多芬——《向日葵》", "梵高——《英雄交响曲》"], "a": "B"}, {"n": 41, "q": "巴尔扎克的《高老头》，再现了法国19世纪纷繁复杂的社会图景。列夫·托尔斯泰的《复活》，描绘了当时俄国社会各阶层的生活场景。材料表明这些作品具有", "opts": ["创新性", "学术性", "艺术性", "时代性"], "a": "D"}, {"n": 42, "q": "这部作品完成于1804年，气势磅礴，标志着贝多芬在思想上和艺术上的成熟，表达出他对自由、平等、博爱的渴望。由此可知，这部作品是", "opts": ["《马赛曲》", "《英雄交响曲》", "《国际歌》", "《战争与和平》"], "a": "B"}, {"n": 43, "q": "运用“史论结合”的方法时，要讲究史实与结论的一致性。下列搭配不符合要求的是", "opts": ["牛顿发现万有引力定律——使人类对客观世界的探索迈出一大步", "托尔斯泰写出《复活》——反映俄国农民想反抗又找不到出路的状态", "达尔文著作《物种起源》——用科学证据验证《圣经》的记载", "贝多芬完成《英雄交响曲》——表达出人们对自由、平等和博爱的渴望"], "a": "C"}, {"n": 44, "q": "1859年之后，出现了一种新的世界观，我们在周围环境中看到的生命形式是通过自然选择过程进化而来的，找不到任何存在着奇迹或者神赐计划的迹象。下列著作最能体现这一世界观的是", "opts": ["《自然哲学的数学原理》", "《国富论》", "《共产党宣言》", "《物种起源》"], "a": "D"}, {"n": 45, "q": "“第一次世界大战大大削弱了欧洲的力量，从根本上动摇了欧洲的优势地位。这场战争还削弱了帝国主义的殖民力量，进一步促进了殖民地半殖民地国家的民族觉醒。”材料表述的是第一次世界大战的", "opts": ["背景", "特点", "进程", "影响"], "a": "D"}, {"n": 46, "q": "如表中关于第一次世界大战的数据（持续4年多、参战国30多个、卷入人口约15亿、伤亡3000余万、经济损失3400多亿美元），我们可以得出的结论是", "opts": ["给人类社会带来了深重的灾难", "大大削弱了欧洲的力量", "削弱了帝国主义的殖民力量", "促进了科技发展"], "a": "A"}, {"n": 47, "q": "“1914年秋，正当一个又一个欧洲国家卷入第一次世界大战的大屠杀之际，英国外交大臣格雷评论道‘灯光在整个欧洲熄灭’。”材料表明", "opts": ["战争推动了国际无产阶级运动", "战争大大削弱欧洲的经济力量", "战争使欧洲走向帝国主义阶段", "美国加入战争，成为世界霸主"], "a": "B"}, {"n": 48, "q": "从国际格局来看，一战的重要影响是", "opts": ["亚洲日本开始崛起", "英国的霸权地位得到进一步加强", "美国开始独霸世界", "欧洲在世界的中心地位开始动摇"], "a": "D"}, {"n": 49, "q": "下面两幅图片反映了第一次世界大战前后欧洲国家政治版图的变化。对这一变化解读正确的是", "opts": ["欧洲国家逐渐走上联合道路", "欧洲两大军事集团冲突不断", "欧洲国家间的矛盾彻底消除", "战争改变了欧洲的政治格局"], "a": "D"}, {"n": 50, "q": "对于第一次世界大战，有这样的评价：“这场战争既是一个结局，也是一个开端。……迟早将出现独立的中国、自治的印度、代议制的埃及、非洲人的（而不仅仅是供他人进行商业剥削的）非洲。”这表明第一次世界大战", "opts": ["给人类社会造成了巨大的灾难", "促进殖民地半殖民地的民族觉醒", "直接导致第二次世界大战爆发", "彻底结束了列强瓜分世界的历史"], "a": "B"}, {"n": 51, "q": "“大战使欧洲工业遭到严重破坏，到1929年，美国的工业产量是包括苏联在内的所有欧洲国家的总和；欧洲的海外市场也由于在战争中发展起来的美洲和亚洲的工业竞争而不断萎缩。”由此可知，第一次世界大战", "opts": ["加剧各国矛盾", "加速欧洲衰落", "造成世界动荡", "确立美国霸权"], "a": "B"}, {"n": 52, "q": "第一次世界大战唤醒了东方，把东方各族卷入了国际政治生活。“东方各族人民为了不再仅仅充当别国发财的对象而参与决定世界命运的时期到来了。”这反映出“一战”", "opts": ["带来了巨大的经济损失和破坏", "推动了国际关系新格局的形成", "引发了争取民族独立运动的高潮", "导致了帝国主义列强力量的消长"], "a": "C"}, {"n": 53, "q": "1929—1933年资本主义世界经济大危机爆发的根本原因是", "opts": ["美国股票投机活动十分猖獗", "资本主义制度的基本矛盾，即生产社会化和生产资料私人占有之间的矛盾", "工人工资增长缓慢，购买力不足", "分期付款消费过度膨胀"], "a": "B"}, {"n": 54, "q": "下图是1922—1939年美国国民生产总值情况，其中造成生产总值大幅下降的主要原因是", "opts": ["1929—1933年经济大危机", "罗斯福新政", "第二次世界大战", "美苏冷战对峙"], "a": "A"}, {"n": 55, "q": "观察下图，1933—1938年美国失业率逐渐下降的主要原因是", "opts": ["《独立宣言》的发表", "林肯当选美国总统", "经济大危机爆发", "罗斯福推行新政"], "a": "D"}, {"n": 56, "q": "有同学与AI对话，AI提供的信息是：20世纪20年代美国企业生产的东西很多、利润高，但工人工资增长很慢，导致生产过剩；很多人把钱投到股票市场，造成股价飞涨，形成全国性股票投机。AI提供的信息是1929年经济大危机", "opts": ["发生的原因", "开始的标志", "蔓延的过程", "带来的影响"], "a": "A"}], "big": [{"n": "11", "t": "近代资本主义发展主题（文艺复兴核心思想、新航路开辟的路线、影响，殖民扩张，资本主义制度的扩展）", "subs": [{"q": "（1）根据材料一（但丁、彼特拉克、达·芬奇、莎士比亚及其观点），概括文艺复兴运动代表人物的主张，并指出这些主张体现的核心思想。", "a": "主张：肯定人的价值和尊严，追求知识、幸福和现世生活。核心思想：人文主义。"}, {"q": "（2）根据材料二并结合所学知识指出“更多的欧洲探险之旅”。这些探险活动有何影响？", "a": "哥伦布船队（到达美洲）等探险活动。影响：世界各大洲建立直接联系，世界逐渐成为一个整体；促进欧洲资本主义发展；也给殖民地人民带来灾难。"}, {"q": "（3）结合材料四及所学知识，请你给图1（欧、非、美三角示意图）准确命名，并写出其影响。把图2“□”处主题补充完整。", "a": "图1：三角贸易。影响：非洲丧失大量劳动力，发展受到严重影响；欧洲获得资本原始积累，促进资本主义发展。图2主题：早期殖民扩张。"}, {"q": "（4）三组学生搜集了三幅图片（图2俄国宣布“解放”农奴的法令、图3林肯在战场上、图4日本某时期的课堂），请你任选其中一幅，写出反映的历史事件并分析该事件产生的历史影响。", "a": "任选一：①俄国1861年农奴制改革——是俄国历史发展的重要转折点，推动俄国走上发展资本主义的道路；但改革不彻底，保留大量农奴制残余。②美国内战——维护国家统一，废除奴隶制，为以后经济发展创造条件；但黑人依然长期遭到歧视。③日本明治维新——日本走上发展资本主义道路，实现富国强兵；但保留大量旧制度残余，军国主义色彩浓厚。"}, {"q": "（5）请为材料四的三幅图片反映的历史事件确立一个主题。", "a": "资本主义制度的扩展。"}]}, {"n": "12", "t": "工业革命与国际共产主义运动主题（两次工业革命的特点、影响，早期工人阶级的斗争、《共产党宣言》的意义、苏联工业化成就）", "subs": [{"q": "（1）请将表格中的①、②补充完整。①1785年改进的蒸汽机投入使用的发明者；②1879年爱迪生的成就。", "a": "①瓦特　②耐用碳丝灯泡（电灯）。"}, {"q": "（2）判断正误：a.第一次工业革命首先开始于英国的交通运输业。（ ） b.第二次工业革命的特点是科学研究同工业生产紧密结合。（ ）", "a": "a.×（首先开始于棉纺织业）　b.√。"}, {"q": "（3）根据材料二（机器采用把妇女儿童卷进劳动力市场、工资下降、劳动时间长达18小时、英国煤矿中的童工），概括工业革命带来的社会问题。", "a": "工业革命给无产阶级带来苦难；资产阶级剥削压迫无产阶级；工人收入微薄、生活困苦，大量妇女儿童被迫劳动。"}, {"q": "（4）归纳从19世纪30年代开始的工人运动的标志性意义和局限性。", "a": "意义：标志着工人阶级已经作为独立的政治力量登上历史舞台。局限性：缺乏科学理论指导，找不到解放自己的正确道路和方法。"}, {"q": "（5）写出《宣言》的作者及其发表的意义。", "a": "《共产党宣言》，作者马克思、恩格斯。意义：标志着马克思主义诞生，使无产阶级斗争有了科学理论指导，国际工人运动兴起并蓬勃发展。"}, {"q": "（6）依据材料五并结合所学知识，归纳苏联工业化建设的成就。", "a": "优先发展重工业，完成两个五年计划，基本实现工业化；工业总产值跃居欧洲第一、世界第二，成为世界工业强国，使苏联由落后的农业国变成强大的工业国。"}]}, {"n": "13", "t": "多元文明主题（史料实证素养、古代非洲、美洲发展状况、阿拉伯帝国对文化传播和交流的作用、世界历史发展的多样性）", "subs": [{"q": "（1）请将所有史料进行分类，并说明史料价值。①日本奈良县的铜镜 ②东大寺 ③《一千零一夜》 ④帕特农神庙遗址 ⑤奇琴·伊察遗址中的金字塔神庙 ⑥手持金块的曼萨·穆萨 ⑦玛雅文明（陶器） ⑧摩亨佐·达罗遗址", "a": "实物史料：①②④⑤⑦⑧；文献史料：③⑥。史料价值：共同印证古代世界文明的多样性与独特性，不同文明都为人类历史发展作出了重要贡献，也为理解文明交流互鉴提供了丰富视角。"}, {"q": "（2）仿照示例（帕特农神庙遗址卡片），从⑤⑥史料中任选一例进行卡片制作。", "a": "选⑤：名称奇琴·伊察遗址中的金字塔神庙；文明：美洲玛雅文明；简介：玛雅人城市奇琴·伊察的标志性建筑，体现玛雅人高超的建筑技艺和独特的宗教信仰。或选⑥：名称手持金块的曼萨·穆萨；文明：西非马里文明；简介：14世纪下半期西班牙人绘制的世界地图，将手持金块的马里国王曼萨·穆萨作为西非的标志，反映马里帝国因控制金矿和跨撒哈拉黄金贸易而获得巨额财富与国际声望。"}, {"q": "（3）根据材料并结合所学知识，分析马里繁荣的原因。", "a": "①经济基础：马里的农业和对外贸易发达。②政治与社会稳定：马里统治者重视法治与秩序，维持良好社会治安，为经济发展创造稳定的内部环境。"}, {"q": "（4）概括阿拉伯人为世界文化作出的贡献，并谈谈你对文明“交流互鉴”的认识。", "a": "贡献：翻译保存各地古代文献，融合东西方文化，充当东西方文化交流桥梁，传播科技文化，促进西欧文化发展。认识：应以开放、尊重、平等、包容的态度对待多元文明，维护文明多样性，正确进行文明学习借鉴。"}, {"q": "（5）新航路开辟的路线：表1中①②处内容补充完整（1405—1433年明朝时我国①下西洋；1492年②到达美洲）。表2中★处应填谁？概括该人物在探索新航路中所作的贡献。", "a": "①郑和　②哥伦布。★麦哲伦；贡献：船队完成人类历史上第一次环球航行，证明了地圆说的正确。"}]}], "cards": [{"q": "私有制、阶级出现与国家产生的演变过程？根本原因？", "a": "农业和畜牧业起源（生产力发展）→剩余产品和私有财产出现→阶级出现→国家产生。根本原因：生产力的发展。"}, {"q": "西欧封建社会的发展变化：城市兴起的时间、取得自治的方式、市民阶层？", "a": "10世纪起城市兴起；城市取得自治的方式：金钱赎买、武力斗争——“城市的空气使人自由”。随着工商业繁荣和城市发展，市民阶层逐渐形成，出现早期的资产阶级。"}, {"q": "大学兴起的时间与地位？", "a": "12世纪大学兴起，是欧洲中世纪教育“最美好的花朵”。"}, {"q": "《独立宣言》与1787年宪法评价的共同点？", "a": "进步性与局限性并存：没有废除奴隶制，没有给予广大黑人、妇女和印第安人基本权利。"}, {"q": "《独立宣言》的进步性与局限性？", "a": "进步性：宣布人生而平等，享有生命权、自由权和追求幸福的权利；标志着美国的诞生。局限性：没有宣布废除奴隶制，也没有给予广大黑人和印第安人基本权利。"}, {"q": "美国1787年宪法的地位、进步性、局限性？", "a": "地位：是世界上第一部资产阶级成文宪法。进步性：有利于美国的统一和社会经济发展，对一些资本主义国家的政治制度产生重要影响。局限性：允许奴隶制的存在，不承认妇女、黑人和印第安人拥有和白人男子同等的权利。"}, {"q": "英、美、法三国资产阶级革命的共同主题？各自时间、重要文献、确立政体？", "a": "共同主题：资本主义制度的初步确立。英国1640—1688，1689《权利法案》，君主立宪制；美国独立战争1775—1783，1776《独立宣言》、1787年美国宪法，联邦共和制；法国大革命1789—1794，1789《人权宣言》、1804《拿破仑法典》，民主共和制。"}, {"q": "第一次工业革命的影响？", "a": "积极：使机器生产代替手工生产，极大提高生产力，进入“蒸汽时代”；创造巨大社会财富，改变人们生产生活方式；19世纪传统手工工场逐渐被工厂替代，工厂制度最终确立；推动城市化进程。消极：社会日益分化为工业资产阶级和工业无产阶级两大对立阶级；造成环境污染、贫富分化等社会问题。"}, {"q": "巴黎公社的时间、结果、地位、意义？", "a": "1871年成立，结果失败（拉雪兹公墓）。地位：巴黎公社是世界上第一个无产阶级政权。意义：（1）是无产阶级推翻资产阶级统治、建立无产阶级政权的第一次伟大尝试；（2）丰富了马克思主义理论，为未来无产阶级革命留下了宝贵经验。"}, {"q": "殖民地人民的反抗：拉丁美洲独立运动与印度民族大起义的领导者、反抗对象？", "a": "拉丁美洲独立运动（18世纪末19世纪初）：玻利瓦尔、圣马丁（南美的“解放者”），反抗西班牙、葡萄牙。印度民族大起义（1857年）：章西女王（封建王公），反抗英国。"}, {"q": "近代科学与文化：哥白尼、牛顿、达尔文的成就？", "a": "哥白尼——太阳中心论——冲破了欧洲中世纪宗教的束缚，激起人们对自然科学的探索热情。牛顿——万有引力定律、光学分析和微积分学，著作《自然哲学的数学原理》——使物理成为独立学科。达尔文——《物种起源》——生物进化论——打破了“上帝创造万物”的神创论。"}, {"q": "近代文化：巴尔扎克、列夫·托尔斯泰、贝多芬、梵高的代表作？", "a": "巴尔扎克（法国）——《人间喜剧》——再现法国19世纪早期纷繁复杂的社会图景。列夫·托尔斯泰（俄国革命的镜子）——《战争与和平》《安娜·卡列尼娜》《复活》。贝多芬——《英雄交响曲》——对“自由、平等、博爱”的渴望。梵高——《向日葵》《雨夜咖啡馆》。"}, {"q": "第一次世界大战的影响？", "a": "一战是西方列强重新瓜分世界、争夺世界霸权的帝国主义战争（性质），是人类历史上规模空前的战争，给人类带来巨大灾难，削弱了帝国主义和殖民主义力量，动摇了欧洲的优势地位，促进了殖民地半殖民地国家的民族觉醒。"}, {"q": "1929—1933年经济大危机的原因？", "a": "根本原因：资本主义制度的基本矛盾，即生产社会化与生产资料资本主义私人占有之间的基本矛盾。主要原因：生产力不断提高，企业利润大幅增加，工人工资增长缓慢，购买力严重不足，导致生产过剩。直接原因：全国性的股票投机活动使股票价格狂涨，最终导致金融市场失控。"}, {"q": "文艺复兴核心思想？新航路开辟的路线（迪亚士、达·伽马、哥伦布、麦哲伦）？", "a": "核心思想：人文主义。迪亚士1487—1488葡萄牙，非洲西海岸南下到达非洲好望角，打开绕道非洲南端通往东方的航路。达·伽马1497—1498葡萄牙，绕过好望角到达印度，开辟直通东方的新航路。哥伦布1492西班牙，横渡大西洋到达美洲，发现新大陆。麦哲伦1519—1522西班牙，大西洋→太平洋→印度洋→回到欧洲，船队完成人类历史上第一次环球航行，证明地圆说的正确。"}, {"q": "新航路开辟的影响？", "a": "①世界主要的大洋和大陆之间建立起直接的海上联系，世界逐渐成为一个整体。②有利于动植物物种的传播——美洲马铃薯、玉米传入欧亚，食物更加丰富。③增加了资本的原始积累，促进了欧洲资本主义的发展。④一些地区开始沦为欧洲的殖民地和半殖民地，给殖民地人民带来灾难。"}, {"q": "早期殖民掠夺与三角贸易的影响？", "a": "西班牙、葡萄牙的殖民扩张（最早的殖民国家）；荷、法、英殖民争霸。三角贸易特点：体现了资本原始积累的野蛮性、残酷性、血腥性。对非洲：非洲丧失大量劳动力，非洲发展进程受到严重影响。对欧洲：加速资本原始积累，推动欧洲资本主义发展。"}, {"q": "资本主义制度的扩展：俄美日三个历史事件的共同点？", "a": "俄国1861年农奴制改革、美国内战、日本明治维新——都促进了本国资本主义发展。"}, {"q": "俄国1861年农奴制改革的原因、影响？", "a": "原因：农奴制严重阻碍俄国资本主义发展。影响：积极——1861年农奴制改革是俄国历史发展的重要转折点，推动俄国走上发展资本主义的道路。消极——改革没有触动沙皇专制制度，农奴制的残余依然存在。"}, {"q": "美国内战的原因、矛盾焦点、战争目的、重要人物、重要法律文件、影响？", "a": "原因：南北两种经济类型不同，矛盾日趋尖锐（南方的奴隶制阻碍美国资本主义进一步发展）。矛盾焦点：奴隶制的存废。战争目的：维护国家统一。重要人物：林肯。重要法律文件：《宅地法》《解放黑人奴隶宣言》。影响：积极——美国内战实质上是美国历史上第二次资产阶级革命（性质），维护了国家统一，废除了奴隶制，进一步清除了资本主义发展的障碍，为以后经济发展创造了条件。消极——黑人依然长期遭到歧视。"}, {"q": "日本明治维新的特点、内容、影响？", "a": "特点：向西方国家学习。内容：政治废藩置县，加强中央集权；经济殖产兴业；社会生活文明开化。影响：积极——明治维新是日本历史上的重大转折点，日本走上了发展资本主义的道路，实现了富国强兵。消极——保留了大量旧制度的残余，军国主义色彩浓厚，很快走上对外侵略扩张的道路。"}, {"q": "两次工业革命的特点对比？", "a": "第一次：18世纪60年代—19世纪中期，核心（瓦特）蒸汽机的改进及应用，“蒸汽时代”，特点生产经验的积累（工匠），代表珍妮机、改良蒸汽机、火车（蒸汽机车）、轮船，领先国家英国；发明多来自工匠的实践经验，科学与技术尚未紧密结合，集中于轻工业（最早在英国棉纺织业开始）。第二次：19世纪六七十年代起，核心电力、内燃机的发明及应用，“电气时代”，特点科学研究与技术革新紧密结合，代表发电机、电灯、汽车、飞机，领先国家美国、德国。"}, {"q": "两次工业革命的共同影响？第二次工业革命的影响？", "a": "共同影响：都极大提高了生产力，改变人们生产生活方式，都使生产组织发生变化（工厂制度和垄断组织），都在交通领域发生变革，都带来环境污染、贫富分化和阶级对立，引发工人运动。第二次影响：使机器生产代替手工生产，极大提高生产力，创造社会财富，改变人们生产生活方式；使社会日益分化为工业资产阶级和工业无产阶级两大对立阶级，造成环境污染、贫富分化等社会问题；自由资本主义向垄断资本主义即帝国主义过渡，帝国主义国家对外扩张，对世界产生深远影响。"}, {"q": "工业革命带来的社会问题？", "a": "工业革命给无产阶级带来苦难；资产阶级剥削和压迫无产阶级；无产阶级收入微薄，生活困苦。"}, {"q": "早期工人阶级的斗争：三大工人运动、标志性意义、局限性？", "a": "19世纪三、四十年代欧洲多次爆发大规模、有组织的罢工和武装起义（三大工人运动）。意义：标志着工人阶级已经作为独立的政治力量登上历史舞台。局限性：缺乏科学理论指导，找不到解放自己的正确道路和方法。"}, {"q": "1848年《共产党宣言》的作者与历史意义？", "a": "作者：马克思、恩格斯。历史意义：标志着马克思主义的诞生，使无产阶级的斗争有了科学理论的指导，国际工人运动兴起并蓬勃发展。"}, {"q": "苏联工业化成就与目标、特点？", "a": "优先发展重工业（特点），1928—1937年苏联工业总产值上升，跃居欧洲第一位、世界第二位；先后完成了两个五年计划，基本实现了工业化，苏联成为世界工业强国。实行工业化，完成了两个五年计划，使苏联由落后的农业国变成了强大的工业国／使苏联实现了社会主义工业化。"}, {"q": "多元文明的史料价值？实物史料与文献史料的定义？", "a": "这些史料共同印证了古代世界文明多样性与独特性，不同文明都为人类历史发展作出了重要贡献，也为我们理解文明交流互鉴提供了丰富的视角。实物史料：人类活动遗留的实体物件（化石、青铜器、古建筑、遗迹）。文献史料：以文字、符号、图像记录信息的载体（地图、史书、碑文、契约、报刊文字）。"}, {"q": "古代非洲、美洲发展状况：西非与美洲文明？", "a": "西非：加纳、马里、桑海，共同特点依托黄金食盐贸易发展，重视对外交流，后期因内乱、外族入侵衰落；发展过程8世纪末加纳兴起→14世纪马里鼎盛（曼萨·穆萨时期极富）→15世纪中后期桑海崛起。美洲：玛雅、阿兹特克、印加（16世纪前期，阿兹特克和印加均被西班牙殖民者摧毁）。玛雅文明（中美洲）：象形文字、20进制、“零”的概念、精准历法，代表建筑奇琴·伊察的金字塔神庙。阿兹特克文明（墨西哥）：都城特诺奇蒂特兰，有金字塔神庙，经济以农业为主，形成浮动园地。印加文明（南美洲）：拥有发达灌溉农业和梯田系统、完善道路系统。"}, {"q": "马里繁荣的原因？", "a": "①经济基础：马里的农业和对外贸易发达。②政治与社会稳定：马里统治者重视法治与秩序，并维持了良好的社会治安，为经济发展创造了稳定的内部环境。"}, {"q": "阿拉伯帝国对文化传播和交流的作用？", "a": "阿拉伯帝国地处欧亚非三洲，善于吸收、保存外来文明，并向外传播，是东西方文化交流的桥梁。阿拉伯人在东西方文化交流中发挥作用，把天文、数学、医药等知识传向东方和西方，把中国的丝绸、造纸术、指南针、火药等，以及印度的棉花、食糖传入欧洲，改造并传播古印度人数学符号系统，被称作“阿拉伯数字”。概括：翻译保存各地古代文献，融合东西方文化，在文学、艺术、科学和思想等领域取得重要成就；阿拉伯商人和旅行家成为东西方文化交流的桥梁，中国的造纸术、印度的数字等先后经阿拉伯人传入欧洲，促进了西欧文化的发展。"}, {"q": "世界历史发展的多样性：古代文明特点、文明交流方式、如何对待不同文明？", "a": "古代文明特点：多元性、多样性、多源性。文明交流方式：①和平交往，例如丝绸之路、阿拉伯数字与四大发明的传播；②暴力冲突，例如亚历山大东征、罗马帝国扩张。如何对待：应该以开放、尊重、平等、包容的态度对待多元文明，维护文明的多样性；正确进行文明学习借鉴。"}]};
+const $=s=>document.querySelector(s);
+let tab='choice';
+let store=JSON.parse(localStorage.getItem('histquiz')||'{}');
+store.wrong=store.wrong||{}; store.bigdone=store.bigdone||{}; store.carddone=store.carddone||{};
+const save=()=>localStorage.setItem('histquiz',JSON.stringify(store));
+let queue=[],idx=0,answered={},mode='seq';
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function stat(){
+ const w=Object.keys(store.wrong).length;
+ const bd=Object.keys(store.bigdone).length, bt=DATA.big.reduce((s,b)=>s+b.subs.length,0);
+ const cd=Object.keys(store.carddone).length;
+ $('#stat').textContent=`选择56题 · 大题${bt}小问（已背${bd}）· 知识点${DATA.cards.length}张（已背${cd}）· 错题${w}道`;
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ tab=b.dataset.tab;render();
+});
+function startChoice(list,m){queue=list;idx=0;answered={};mode=m;renderChoice()}
+function render(){
+ stat();
+ if(tab==='choice'){ if(!queue.length) startChoice(shuffle(DATA.choice),'rand'); else renderChoice(); }
+ else if(tab==='big') renderBig();
+ else if(tab==='cards') renderCards();
+ else renderWrong();
+}
+function renderChoice(){
+ const q=queue[idx]; if(!q){$('#main').innerHTML='<div class="card">没有题目。</div>';return}
+ const right=Object.values(answered).filter(x=>x.ok).length, done=Object.keys(answered).length;
+ $('#main').innerHTML=`
+ <div class="bar"><span>${mode==='rand'?'随机刷':mode==='wrong'?'只刷错题':'顺序刷'} · 第 ${idx+1}/${queue.length} 题 · 已答${done} 对${right}</span></div>
+ <div class="bar">
+  <button onclick="startChoice(shuffle(DATA.choice),'rand')">换一轮随机</button>
+  <button onclick="startChoice(DATA.choice,'seq')">顺序刷</button>
+  <button onclick="startChoice(DATA.choice.filter(x=>store.wrong[x.n]),'wrong')">只刷错题</button>
+ </div>
+ <div class="prog"><i style="width:${(idx+1)/queue.length*100}%"></i></div>
+ <div class="card"><div class="qno">选择题 ${q.n}</div><div class="q">${q.q}</div>
+ ${q.opts.map((o,i)=>{const L='ABCD'[i];return `<button class="opt" data-l="${L}" onclick="pick('${L}')"><b>${L}</b><span>${o}</span></button>`}).join('')}
+ <div class="ans" id="ans"></div>
+ <div class="nav"><button onclick="move(-1)">上一题</button><button class="primary" onclick="move(1)">${idx===queue.length-1?'完成':'下一题'}</button></div>
+ </div>
+ <div class="small">点选项立刻判对错，答错自动进错题本；答对会从错题本移除。进度存在本机浏览器里。</div>`;
+ if(answered[q.n]!==undefined) showResult(q,answered[q.n].pick,false);
+}
+function pick(L){const q=queue[idx]; if(answered[q.n]!==undefined) return;
+ const ok=L===q.a; answered[q.n]={pick:L,ok};
+ if(ok) delete store.wrong[q.n]; else store.wrong[q.n]=1;
+ save(); stat(); showResult(q,L,true);
+}
+function showResult(q,L,scroll){
+ document.querySelectorAll('.opt').forEach(b=>{
+   const l=b.dataset.l;
+   if(l===q.a)b.classList.add('right'); else if(l===L)b.classList.add('wrong'); else b.classList.add('dim');
+ });
+ const a=$('#ans'); a.className='ans show';
+ a.textContent=(L===q.a?'✓ 答对了。':'✗ 答错了，你选 '+L+'。')+'正确答案：'+q.a+'．'+q.opts['ABCD'.indexOf(q.a)];
+}
+function move(d){
+ if(d>0&&idx===queue.length-1){
+   const done=Object.keys(answered).length,right=Object.values(answered).filter(x=>x.ok).length;
+   $('#main').innerHTML=`<div class="card"><div class="q">这一遍刷完了</div>
+   <p class="small">本遍答了 ${done}/${queue.length} 题，答对 ${right} 题。错题本里还有 ${Object.keys(store.wrong).length} 道。</p>
+   <div class="nav"><button onclick="startChoice(shuffle(DATA.choice),'rand')">再来一轮随机</button>
+   <button class="primary" onclick="startChoice(DATA.choice.filter(x=>store.wrong[x.n]),'wrong')">只刷错题</button></div></div>`;
+   queue=[];return;
+ }
+ idx=Math.min(queue.length-1,Math.max(0,idx+d));renderChoice();
+}
+
+let bigQueue=null,bigIdx=0,bigRoundDone=0;
+function flatBig(){return DATA.big.flatMap(b=>b.subs.map((s,i)=>({n:b.n,t:b.t,i,q:s.q,a:s.a,id:b.n+'-'+i})))}
+function renderBig(){
+ if(!bigQueue){bigQueue=shuffle(flatBig());bigIdx=0;bigRoundDone=0}
+ if(bigIdx>=bigQueue.length){
+   $('#main').innerHTML=`<div class="card"><div class="q">大题这一轮抽完了</div>
+   <p class="small">16小问全抽过一遍。标记“还没背熟”的，下次优先再抽。</p>
+   <div class="nav"><button class="primary" onclick="bigQueue=null;renderBig()">再来一轮随机抽</button></div></div>`;return;
+ }
+ const s=bigQueue[bigIdx];
+ $('#main').innerHTML=`
+ <div class="bar"><span>大题随机抽 · 本轮第 ${bigIdx+1}/${bigQueue.length} 小问（共3道大题、16小问）</span></div>
+ <div class="bar"><button onclick="bigQueue=null;renderBig()">换一轮随机</button>
+ <button onclick="bigQueue=flatBig();bigIdx=0;renderBig()">顺序看全部</button></div>
+ <div class="prog"><i style="width:${(bigIdx+1)/bigQueue.length*100}%"></i></div>
+ <div class="card"><div class="qno">大题 ${s.n} · 第${s.i+1}小问 <span class="${store.bigdone[s.id]?'done':'todo'}">${store.bigdone[s.id]?'· 已背 ✓':'· 未背'}</span></div>
+ <div class="small" style="margin-top:6px">${s.t}</div>
+ <div class="q">${s.q}</div>
+ <button class="reveal" onclick="document.getElementById('ba').classList.toggle('show')">想好了，看参考答案</button>
+ <div class="ans" id="ba">${s.a}</div>
+ <div class="mark"><button onclick="bigGrade('${s.id}',1)">会了，下一题 ✓</button><button onclick="bigGrade('${s.id}',0)">不会，稍后再抽我</button></div>
+ </div>
+ <div class="small">先自己在心里答一遍，再点开对答案。“不会”的题会在这一轮后面再出现一次。</div>`;
+}
+function bigGrade(id,v){
+ if(v){store.bigdone[id]=1}
+ else{delete store.bigdone[id]; const cur=bigQueue[bigIdx];
+   const pos=Math.min(bigQueue.length,bigIdx+4); bigQueue.splice(pos,0,cur);}
+ save(); bigIdx++; renderBig(); stat();
+}
+
+let cardQueue=null,cardIdx=0;
+function newCards(random){const a=DATA.cards.map((c,i)=>i);cardQueue=random?shuffle(a):a;cardIdx=0;renderCards()}
+function renderCards(){
+ if(!cardQueue){newCards(true);return}
+ if(cardIdx>=cardQueue.length){
+   $('#main').innerHTML=`<div class="card"><div class="q">知识点这一轮背完了</div>
+   <div class="nav"><button class="primary" onclick="newCards(true)">再来一轮随机背</button></div></div>`;return;
+ }
+ const i=cardQueue[cardIdx],c=DATA.cards[i];
+ $('#main').innerHTML=`
+ <div class="bar"><span>知识点随机背 · 第 ${cardIdx+1}/${cardQueue.length} 张</span></div>
+ <div class="bar"><button onclick="newCards(true)">换一轮随机</button><button onclick="newCards(false)">顺序背</button></div>
+ <div class="prog"><i style="width:${(cardIdx+1)/cardQueue.length*100}%"></i></div>
+ <div class="card"><div class="qno">知识点 ${i+1} <span class="${store.carddone[i]?'done':'todo'}">${store.carddone[i]?'· 已背 ✓':'· 未背'}</span></div>
+ <div class="q">${c.q}</div>
+ <button class="reveal" onclick="document.getElementById('ca').classList.toggle('show')">想好了，看参考答案</button>
+ <div class="ans" id="ca">${c.a}</div>
+ <div class="mark"><button onclick="cardIdx++;markCard(${i},1)">会了，下一张 ✓</button><button onclick="cardIdx++;markCard(${i},0)">还不熟，下一张</button></div>
+ </div>`;
+}
+function markCard(i,v){ if(v)store.carddone[i]=1; else delete store.carddone[i]; save(); renderCards(); stat(); }
+function renderWrong(){
+ const list=DATA.choice.filter(x=>store.wrong[x.n]);
+ $('#main').innerHTML=`<div class="card"><div class="bigtitle">错题本（${list.length}道）</div>
+ ${list.length?`<div class="nav"><button class="primary" onclick="tab='choice';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='choice'));startChoice(DATA.choice.filter(x=>store.wrong[x.n]),'wrong')">开始刷错题</button></div>
+ ${list.map(q=>`<div class="listitem"><span><b>${q.n}.</b> ${q.q.slice(0,42)}…</span><b>${q.a}</b></div>`).join('')}`
+ :'<p class="small">错题本是空的。去选择题里刷一遍，答错的会自动收进来。</p>'}</div>`;
+}
+render();
+</script></body></html>
