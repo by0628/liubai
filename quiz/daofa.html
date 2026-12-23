@@ -1609,5 +1609,75 @@ document.addEventListener('keydown', e => {
 
 render();
 </script>
+<script>
+(function(){
+var STOP=['的','了','和','与','及','是','在','为','把','被','等','之','中','上','下','一个','可以','通过','进行','以及','或者','因为','所以','如果','但是','而','也','都','就','要','有','没有','不','人'];
+function pointsOf(ans){
+  var pts=ans.replace(/\s+/g,'').split(/[。；;！!？?]/).map(function(s){return s.trim()}).filter(function(s){return s.length>=4});
+  if(!pts.length)pts=[ans.trim()];
+  return pts.slice(0,8);
+}
+function hitPoint(user,pt){
+  var phrases=pt.split(/[，,、：:（）()《》“”"']/).map(function(s){return s.trim()}).filter(function(s){return s.length>=3});
+  if(!phrases.length)phrases=[pt];
+  for(var i=0;i<phrases.length;i++){
+    var p=phrases[i];
+    if(user.indexOf(p)>=0)return true;
+    // 核心词：去掉停用词后取连续片段，命中任一4字片段算答到
+    var core=p;
+    STOP.forEach(function(w){core=core.split(w).join(' ')});
+    var segs=core.split(/\s+/).filter(function(s){return s.length>=3});
+    for(var j=0;j<segs.length;j++){
+      var seg=segs[j];
+      if(user.indexOf(seg)>=0)return true;
+      if(seg.length>=5&&user.indexOf(seg.slice(0,4))>=0)return true;
+      if(seg.length>=5&&user.indexOf(seg.slice(-4))>=0)return true;
+    }
+  }
+  return false;
+}
+function grade(user,ans){
+  user=(user||'').replace(/\s+/g,'');
+  if(user.length<4)return{score:0,hit:[],miss:pointsOf(ans),tip:'先写几句再批阅，空白没法给分。'};
+  var pts=pointsOf(ans),hit=[],miss=[];
+  pts.forEach(function(p){(hitPoint(user,p)?hit:miss).push(p)});
+  var score=Math.round(hit.length/pts.length*100);
+  var tip=score>=85?'答得很全，基本踩满得分点。':score>=60?'大方向对，漏的点补上就稳了。':score>=35?'只答到一部分，按下面漏掉的点逐条背。':'和参考答案对不上，先看答案把关键词记住再重答。';
+  return{score:score,hit:hit,miss:miss,tip:tip};
+}
+function findAns(btn){
+  var card=btn.closest('.card')||btn.parentElement;
+  var el=card.querySelector('.ans,.ans-body,.answer,[id="ba"],[id="ca"]');
+  if(el)return el.textContent.replace(/^参考答案|^核心精要/,'').trim();
+  return '';
+}
+function inject(){
+  var btns=document.querySelectorAll('button.reveal,button.reveal-btn');
+  btns.forEach(function(btn){
+    if(btn.dataset.aiDone)return;
+    var ans=findAns(btn);
+    if(!ans)return;
+    btn.dataset.aiDone='1';
+    var wrap=document.createElement('div');
+    wrap.style.cssText='margin:14px 0';
+    wrap.innerHTML='<textarea placeholder="先把你的答案写在这里，再点 AI 批阅…" style="width:100%;min-height:96px;box-sizing:border-box;border-radius:12px;padding:12px;font-size:15px;line-height:1.6;background:rgba(127,127,127,.12);color:inherit;border:1px solid rgba(127,127,127,.35)"></textarea>'+
+      '<button type="button" style="margin-top:8px;padding:10px 18px;border-radius:999px;border:0;background:#5b8cff;color:#fff;font-size:15px;font-weight:700">AI 批阅</button>'+
+      '<div class="ai-result" style="margin-top:10px;font-size:14px;line-height:1.7"></div>';
+    btn.parentNode.insertBefore(wrap,btn);
+    var ta=wrap.querySelector('textarea'),out=wrap.querySelector('.ai-result');
+    ta.addEventListener('keydown',function(e){e.stopPropagation()});
+    wrap.querySelector('button').addEventListener('click',function(){
+      var r=grade(ta.value,ans);
+      var h='<div style="font-size:17px;font-weight:800">得分 '+r.score+' / 100</div><div>'+r.tip+'</div>';
+      if(r.hit.length)h+='<div style="margin-top:6px">✓ 答到的点：<br>'+r.hit.map(function(p){return '· '+p}).join('<br>')+'</div>';
+      if(r.miss.length)h+='<div style="margin-top:6px">✗ 漏掉的点：<br>'+r.miss.map(function(p){return '· '+p}).join('<br>')+'</div>';
+      out.innerHTML=h;
+    });
+  });
+}
+new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});
+inject();
+})();
+</script>
 </body>
 </html>
