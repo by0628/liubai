@@ -1666,7 +1666,22 @@ function inject(){
     btn.parentNode.insertBefore(wrap,btn);
     var ta=wrap.querySelector('textarea'),out=wrap.querySelector('.ai-result');
     ta.addEventListener('keydown',function(e){e.stopPropagation()});
-    wrap.querySelector('button').addEventListener('click',function(){
+    wrap.querySelector('button').addEventListener('click',async function(){
+      var btn=this; btn.disabled=true; btn.textContent='批阅中…';
+      var qtext=(btn.closest('.card')||{}).textContent||'';
+      try{
+        var key=localStorage.getItem('ds_api_key');
+        if(!key){key=prompt('填你的 DeepSeek API Key（只存在你这台设备的浏览器里，不上传、不公开）');if(key)localStorage.setItem('ds_api_key',key.trim());}
+        if(!key)throw new Error('nokey');
+        var resp=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:'deepseek-chat',messages:[{role:'system',content:'你是期末阅卷老师。按参考答案的得分点批阅学生答案：先给百分制得分，再列答到的点、漏掉或答错的点，最后给一句改进建议。意思对就给分，不要因为用词不同扣分。简洁中文。'},{role:'user',content:'题目与上下文：'+qtext.slice(0,600)+'\n参考答案：'+ans+'\n学生答案：'+ta.value}],temperature:0.2})});
+        if(!resp.ok)throw new Error('api '+resp.status);
+        var data=await resp.json();
+        out.innerHTML='<div style="white-space:pre-wrap">'+data.choices[0].message.content.replace(/</g,'&lt;')+'</div><div style="opacity:.6;margin-top:6px">DeepSeek 批阅 · <a href="#" onclick="localStorage.removeItem(\'ds_api_key\');return false">清除已存 Key</a></div>';
+        btn.disabled=false;btn.textContent='AI 批阅';return;
+      }catch(e){
+        if(String(e.message).indexOf('401')>=0){localStorage.removeItem('ds_api_key');out.innerHTML='Key 不对或没余额，已清除存的 Key。再点一次重新填。下面是本地得分点批阅：';}
+      }
+      btn.disabled=false;btn.textContent='AI 批阅';
       var r=grade(ta.value,ans);
       var h='<div style="font-size:17px;font-weight:800">得分 '+r.score+' / 100</div><div>'+r.tip+'</div>';
       if(r.hit.length)h+='<div style="margin-top:6px">✓ 答到的点：<br>'+r.hit.map(function(p){return '· '+p}).join('<br>')+'</div>';
@@ -1679,5 +1694,6 @@ new MutationObserver(inject).observe(document.body,{childList:true,subtree:true}
 inject();
 })();
 </script>
+
 </body>
 </html>
