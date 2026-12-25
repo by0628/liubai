@@ -20,6 +20,13 @@ small{color:#888;line-height:1.6;display:block} .row{display:flex;justify-conten
 5. 价格：月付多少钱、每月多少 G</small></div>
 
 
+
+<div class="card"><b>贴机场订阅链接，自动识别节点</b>
+<small>贴订阅链接点识别；如果机场不让网页直接读（很多机场这样），就打开链接全选复制，把内容贴进来一样能认。订阅链接含你的令牌，只在这页本地解析，不上传。</small>
+<label>订阅链接 或 订阅内容</label>
+<textarea id="subInput" rows="4" style="width:100%;background:#000;color:#fff;border:1px solid #333;border-radius:10px;padding:11px;font-size:14px" placeholder="https://... 或粘贴一大串内容"></textarea>
+<button onclick="parseSub()">识别节点</button>
+<div id="subLog" style="margin-top:12px;font-size:14px;line-height:1.9"></div></div>
 <div class="card"><b>自动测试（先切到要测的机场+全局，再点）</b>
 <small>自动测：出口IP纯净度、WebRTC泄漏、探针延迟5次（抖动/丢包）、14个站连通性、下载两档+上传跑速。测完自动填进下面，你只补机场名、价格、流量，再点算分。解锁只能测连通，Netflix 真解锁还得你打开看一眼。</small>
 <button onclick="autoTest()" id="autoBtn">开始自动测试</button>
@@ -137,6 +144,34 @@ async function autoTest(){
   let mbps=data.byteLength*8/((performance.now()-t)/1000)/1e6;$('up').value=mbps.toFixed(0);say(`↑ 上传：${mbps.toFixed(0)} Mbps`);}catch(e){say('上传测失败')}
  say('<b>测完了。填机场名、月付、流量，核对解锁选项，点「算分并保存」。</b>');
  btn.disabled=false;btn.textContent='重新自动测试';
+}
+
+async function parseSub(){
+ const log=$('subLog');let v=$('subInput').value.trim();if(!v){log.textContent='先贴链接或内容';return}
+ let text=v;
+ if(/^https?:\/\//.test(v)&&v.length<500){log.textContent='正在读订阅…';
+  try{let r=await fetch(v);if(!r.ok)throw 0;text=await r.text();}
+  catch(e){log.innerHTML='这个机场不让网页直接读链接。办法：浏览器打开这个链接→全选复制→贴回上面框里→再点识别。';return;}}
+ // base64 decode if looks like
+ let decoded=text;
+ if(/^[A-Za-z0-9+/=\s_-]+$/.test(text.trim())&&text.trim().length>100){try{decoded=atob(text.trim().replace(/-/g,'+').replace(/_/g,'/'))}catch(e){}}
+ let nodes=[];
+ // Clash YAML proxies
+ let blocks=decoded.split(/\n\s*-\s+/);
+ for(let b of blocks){let nm=b.match(/name:\s*["']?([^"'\n]+)/);let tp=b.match(/type:\s*(\w+)/);let sv=b.match(/server:\s*([^\s\n]+)/);
+  if(nm&&tp&&sv)nodes.push({name:nm[1].trim(),type:tp[1],server:sv[1]});}
+ // URI links
+ if(!nodes.length){for(let line of decoded.split(/\s+/)){let m=line.match(/^(vmess|vless|trojan|ss|hysteria2?|tuic):\/\//);
+   if(m){let name=decodeURIComponent((line.split('#')[1]||m[1]));nodes.push({name,type:m[1],server:''});}}}
+ if(!nodes.length){log.innerHTML='没认出节点。确认贴的是订阅链接打开后的全部内容，或 Clash 订阅。';return;}
+ let types={},regions={};
+ const R=[['日本',/日本|JP|Japan|东京|大阪/i],['香港',/香港|HK|Hong/i],['台湾',/台湾|TW|Taiwan|台北/i],['新加坡',/新加坡|SG|Singapore/i],['美国',/美国|US|America|洛杉矶|纽约/i],['韩国',/韩国|KR|Korea|首尔/i],['英国',/英国|UK|London/i],['德国',/德国|DE|Germany/i],['法国',/法国|FR|France/i],['荷兰',/荷兰|NL/i],['加拿大',/加拿大|CA|Canada/i],['澳大利亚',/澳大利亚|AU|Sydney/i],['挪威',/挪威|NO|Norway|奥斯陆/i],['印度',/印度|IN|India/i],['土耳其',/土耳其|TR|Turkey/i],['阿根廷',/阿根廷|AR/i],['巴西',/巴西|BR/i],['俄罗斯',/俄罗斯|RU/i],['乌克兰',/乌克兰|UA/i],['波兰',/波兰|PL/i],['瑞典',/瑞典|SE/i],['瑞士',/瑞士|CH/i],['西班牙',/西班牙|ES/i],['意大利',/意大利|IT/i]];
+ for(let n of nodes){types[n.type]=(types[n.type]||0)+1;let hit=false;
+  for(let [rn,rx] of R)if(rx.test(n.name)){regions[rn]=(regions[rn]||0)+1;hit=true;break;}
+  if(!hit)regions['其他']=(regions['其他']||0)+1;}
+ let rCount=Object.keys(regions).filter(k=>k!=='其他').length;
+ $('region').value=rCount>=8?1:(rCount>=4?0.6:0.3);
+ log.innerHTML=`<b>认出 ${nodes.length} 个节点</b><br>协议：${Object.entries(types).map(([k,v])=>k+'×'+v).join(' · ')}<br>地区（${rCount}个）：${Object.entries(regions).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+'×'+v).join(' · ')}<br><small>前10个：${nodes.slice(0,10).map(n=>n.name).join(' / ')}</small><br>地区分已自动填好。切到这个机场开全局，再点下面自动测试测延迟纯净度跑速。`;
 }
 render();
 </script></body></html>
