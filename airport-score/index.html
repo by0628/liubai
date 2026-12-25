@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机场测评打分</title><style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#eee;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:16px}
+h1{font-size:22px;margin:4px 0} .sub{color:#999;font-size:13px;line-height:1.6}
+.card{background:#111;border:1px solid #222;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-size:13px;color:#aaa;margin:12px 0 6px}input,select{width:100%;background:#000;color:#fff;border:1px solid #333;border-radius:10px;padding:11px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+button{background:#fff;color:#000;border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:16px;width:100%;margin-top:16px}
+button.ghost{background:#222;color:#fff}.score{font-size:54px;font-weight:800;line-height:1}.grade{font-size:20px;color:#ffd60a}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid #222;text-align:left}
+small{color:#888;line-height:1.6;display:block} .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.del{background:#2a1111;color:#ff8a8a;width:auto;padding:7px 10px;margin:0;font-size:13px}
+</style></head><body>
+<h1>机场测评打分</h1><div class="sub">先按下面测，再填数，自动算分。数据只存在你这台设备浏览器里。</div>
+<div class="card"><b>测什么（每个机场测同一个节点地区，如日本）</b><small>
+1. 延迟：FlClash/Bettbox 里测速的 ms，测3次填平均<br>
+2. 下载/上传：开全局后测速网站跑一次，填 Mbps<br>
+3. 解锁：逐个打开试，能用选“能”<br>
+4. 稳定：正常用一晚上，记断连/卡死次数<br>
+5. 价格：月付多少钱、每月多少 G</small></div>
+
+
+<div class="card"><b>自动测试（先切到要测的机场+全局，再点）</b>
+<small>自动测：出口IP纯净度、WebRTC泄漏、探针延迟5次（抖动/丢包）、14个站连通性、下载两档+上传跑速。测完自动填进下面，你只补机场名、价格、流量，再点算分。解锁只能测连通，Netflix 真解锁还得你打开看一眼。</small>
+<button onclick="autoTest()" id="autoBtn">开始自动测试</button>
+<div id="autoLog" style="margin-top:12px;font-size:14px;line-height:1.9"></div></div>
+<div class="card">
+<label>机场名字</label><input id="name" placeholder="如：帆桥">
+<div class="grid">
+<div><label>延迟 ms（越低越好）</label><input id="ping" type="number" inputmode="decimal" placeholder="如 60"></div>
+<div><label>下载 Mbps</label><input id="down" type="number" inputmode="decimal" placeholder="如 200"></div>
+<div><label>上传 Mbps</label><input id="up" type="number" inputmode="decimal" placeholder="如 50"></div>
+<div><label>一晚上断连次数</label><input id="drop" type="number" inputmode="numeric" value="0"></div>
+<div><label>月付 ¥</label><input id="price" type="number" inputmode="decimal" placeholder="如 20"></div>
+<div><label>每月流量 G</label><input id="traffic" type="number" inputmode="decimal" placeholder="如 300"></div>
+</div>
+<div class="grid">
+<div><label>YouTube 4K 不卡？</label><select id="yt"><option value="1">能</option><option value="0.5">勉强</option><option value="0">不能</option></select></div>
+<div><label>ChatGPT 能用？</label><select id="gpt"><option value="1">能</option><option value="0">不能</option></select></div>
+<div><label>Netflix/Disney 解锁？</label><select id="nf"><option value="1">能</option><option value="0.5">只解锁部分</option><option value="0">不能</option></select></div>
+<div><label>节点地区多不多？</label><select id="region"><option value="1">很多（含小众）</option><option value="0.6">一般</option><option value="0.3">很少</option></select></div>
+<div><label>IP 干不干净？（欺诈值低=干净）</label><select id="clean"><option value="1">干净家宽</option><option value="0.6">一般</option><option value="0.2">很脏</option></select></div>
+<div><label>ping0 欺诈值（可选，填了以它为准）</label><input id="fraud" type="number" inputmode="numeric" placeholder="0-100，越低越干净"></div>
+<div><label>晚高峰卡不卡？</label><select id="peak"><option value="1">不卡</option><option value="0.6">有点卡</option><option value="0.2">很卡</option></select></div>
+</div>
+<button onclick="calc(true)">算分并保存</button>
+<div id="result" style="margin-top:16px"></div>
+</div>
+
+<div class="card"><b>排行榜</b><div id="list" style="margin-top:10px"></div>
+<button class="ghost" onclick="copyAll()">复制全部结果（发给我看）</button></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function calc(save){
+ const name=$('name').value.trim()||'未命名';
+ const ping=parseFloat($('ping').value),down=parseFloat($('down').value),up=parseFloat($('up').value),drop=parseFloat($('drop').value)||0;
+ const price=parseFloat($('price').value),traffic=parseFloat($('traffic').value);
+ // 权重: 延迟20 下载20 上传5 稳定15 解锁15 干净10 地区5 性价比10
+ let sPing=isNaN(ping)?0:clamp(20*(1-(ping-30)/270),0,20);
+ let sDown=isNaN(down)?0:clamp(20*down/300,0,20);
+ let sUp=isNaN(up)?0:clamp(5*up/100,0,5);
+ let sStable=clamp(15-drop*4,0,15)*(0.5+0.5*parseFloat($('peak').value));
+ let sUnlock=15*(parseFloat($('yt').value)*0.4+parseFloat($('gpt').value)*0.3+parseFloat($('nf').value)*0.3);
+ let fraud=parseFloat($('fraud').value);let sClean=isNaN(fraud)?10*parseFloat($('clean').value):clamp(10*(1-fraud/100),0,10);
+ let sRegion=5*parseFloat($('region').value);
+ let perG=(price>0&&traffic>0)?price/traffic:null;
+ let sValue=perG===null?0:clamp(10*(1-(perG-0.02)/0.28),0,10);
+ let total=Math.round(sPing+sDown+sUp+sStable+sUnlock+sClean+sRegion+sValue);
+ let grade=total>=90?'S · 主力':total>=80?'A · 很好':total>=70?'B · 能用':total>=60?'C · 凑合':'D · 别续';
+ $('result').innerHTML=`<div class="row"><div><div class="score">${total}</div><div class="grade">${grade}</div></div>
+ <small>延迟 ${sPing.toFixed(1)}/20 · 下载 ${sDown.toFixed(1)}/20 · 上传 ${sUp.toFixed(1)}/5<br>稳定 ${sStable.toFixed(1)}/15 · 解锁 ${sUnlock.toFixed(1)}/15<br>干净 ${sClean.toFixed(1)}/10 · 地区 ${sRegion.toFixed(1)}/5 · 性价比 ${sValue.toFixed(1)}/10${perG?`（¥${perG.toFixed(3)}/G）`:''}</small></div>`;
+ if(save){let a=JSON.parse(localStorage.getItem('airportScores')||'[]');
+  a=a.filter(x=>x.name!==name);a.push({name,total,grade,ping,down,up,drop,price,traffic,date:new Date().toLocaleDateString()});
+  localStorage.setItem('airportScores',JSON.stringify(a));render();}
+}
+function render(){let a=JSON.parse(localStorage.getItem('airportScores')||'[]').sort((x,y)=>y.total-x.total);
+ $('list').innerHTML=a.length?'<table><tr><th>#</th><th>机场</th><th>分</th><th>评级</th><th></th></tr>'+a.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}<br><small>${x.ping||'-'}ms · ↓${x.down||'-'} · ¥${x.price||'-'}/${x.traffic||'-'}G</small></td><td><b>${x.total}</b></td><td>${x.grade}</td><td><button class="del" onclick="del('${x.name.replace(/'/g,"")}')">删</button></td></tr>`).join('')+'</table>':'<small>还没测，先填上面第一个。</small>';}
+function del(n){let a=JSON.parse(localStorage.getItem('airportScores')||'[]').filter(x=>x.name!==n);localStorage.setItem('airportScores',JSON.stringify(a));render();}
+function copyAll(){let a=JSON.parse(localStorage.getItem('airportScores')||'[]').sort((x,y)=>y.total-x.total);
+ let t=a.map((x,i)=>`${i+1}. ${x.name} ${x.total}分 ${x.grade} 延迟${x.ping}ms 下载${x.down}Mbps 上传${x.up}Mbps 断连${x.drop}次 ¥${x.price}/${x.traffic}G`).join('\n');
+ navigator.clipboard.writeText(t||'还没数据').then(()=>alert('已复制，粘贴发给我就行'));}
+
+async function timed(url,opt={}){let t=performance.now();try{await fetch(url,{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(8000),...opt});return Math.round(performance.now()-t)}catch(e){return null}}
+async function autoTest(){
+ const btn=$('autoBtn'),log=$('autoLog');btn.disabled=true;btn.textContent='测试中，别切节点…';log.innerHTML='';
+ const say=t=>log.innerHTML+=t+'<br>';
+ let purity=null;
+ try{let r=await fetch('https://ipwho.is/');let j=await r.json();let c=j.connection||{};
+  say(`<b>出口</b>：${j.country||''} ${j.city||''} · ${c.isp||''} AS${c.asn||''}`);
+  say(`IP：${j.ip||''}（${j.type||''}）`);
+  let dc=/cloudflare|amazon|google|microsoft|azure|oracle|digitalocean|vultr|linode|hetzner|ovh|alibaba|tencent|hosting|datacenter|server/i.test((c.isp||'')+' '+(c.org||''));
+  if(c.type==='residential'||c.type==='isp')purity=dc?60:95;
+  else if(c.type==='hosting')purity=dc?25:45;
+  else if(c.type==='business')purity=65; else purity=dc?35:70;
+  say(`<b>IP纯净度（估算）：${purity}/100</b> · 类型 ${c.type||'未知'}${dc?' · 疑似机房IP':' · 不像机房'}`);
+  // 反向DNS主机名判断家宽/机房
+  try{let ip4=(j.ip||'').match(/^\d+\.\d+\.\d+\.\d+$/);
+   if(ip4){let rev=j.ip.split('.').reverse().join('.')+'.in-addr.arpa';
+    let dr=await fetch('https://dns.google/resolve?name='+rev+'&type=PTR');let dj=await dr.json();
+    let host=dj.Answer?.[0]?.data||'';
+    if(host){say(`反向DNS：${host}`);
+     if(/pool|dynamic|dhcp|broadband|dsl|fiber|cable|residential|home|ppp/i.test(host)){purity=Math.min(98,purity+15);say('主机名像家宽拨号，纯净度上调');}
+     if(/server|host|vps|cloud|dedicated|datacenter|colo/i.test(host)){purity=Math.max(10,purity-20);say('主机名像机房，纯净度下调');}
+     say(`<b>修正后纯净度：${purity}/100</b>`);}}}catch(e){}
+  say(`要真欺诈值：<a href="https://ping0.cc" target="_blank" style="color:#6cf">点开 ping0.cc</a> 看一眼，把数字填到下面「ping0欺诈值」，算分就以它为准。`);
+  $('clean').value=purity>=80?1:(purity>=50?0.6:0.2);
+ }catch(e){say('出口IP：查不到')}
+ // WebRTC 泄漏
+ try{let pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});pc.createDataChannel('x');
+  let ips=new Set();pc.onicecandidate=e=>{if(e.candidate){let m=e.candidate.candidate.match(/(\d+\.\d+\.\d+\.\d+)/);if(m)ips.add(m[1])}};
+  await pc.setLocalDescription(await pc.createOffer());await new Promise(r=>setTimeout(r,2500));pc.close();
+  say(`WebRTC 暴露IP：${ips.size?[...ips].join(', '):'无'}${[...ips].some(i=>i.startsWith('198.18.'))?'（198.18是fake-ip，正常）':''}`);
+ }catch(e){say('WebRTC：测不了')}
+ // 探针延迟 x5 抖动丢包
+ say('<b>探针延迟</b>（Google连测5次）…');let ps=[];
+ for(let i=0;i<5;i++){let ms=await timed('https://www.google.com/generate_204');if(ms!==null)ps.push(ms);}
+ if(ps.length){let avg=ps.reduce((a,b)=>a+b)/ps.length;let jit=Math.max(...ps)-Math.min(...ps);
+  say(`平均 ${avg.toFixed(0)}ms · 最低 ${Math.min(...ps)} · 最高 ${Math.max(...ps)} · 抖动 ${jit}ms · 丢包 ${(5-ps.length)*20}%`);
+  $('ping').value=Math.round(avg);}else say('探针全丢，节点可能不通');
+ // 连通性矩阵
+ const sites=[['YouTube','https://www.youtube.com/generate_204'],['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/'],['Gemini','https://gemini.google.com/'],['Netflix','https://www.netflix.com/'],['Disney+','https://www.disneyplus.com/'],['Spotify','https://open.spotify.com/'],['X','https://x.com/'],['Instagram','https://www.instagram.com/'],['Discord','https://discord.com/'],['Telegram','https://web.telegram.org/'],['GitHub','https://github.com/'],['Wikipedia','https://zh.wikipedia.org/'],['Steam','https://store.steampowered.com/']];
+ let res={},ok=0;say('<b>连通性</b>…');
+ for(let [n,u] of sites){let ms=await timed(u);res[n]=ms;if(ms!==null)ok++;say(`${n}：${ms===null?'❌':'✅ '+ms+'ms'}`);}
+ say(`连通 ${ok}/${sites.length}`);
+ $('yt').value=res.YouTube==null?0:(res.YouTube<800?1:0.5);
+ $('gpt').value=res.ChatGPT==null?0:1;
+ $('nf').value=(res.Netflix!=null&&res['Disney+']!=null)?0.5:(res.Netflix!=null?0.5:0);
+ // 跑速: 两档下载取高
+ for(let mb of [5,25]){say(`下载测速 ${mb}MB…`);
+  try{let t=performance.now();let r=await fetch(`https://speed.cloudflare.com/__down?bytes=${mb*1000000}`,{cache:'no-store'});let b=await r.arrayBuffer();
+   let mbps=b.byteLength*8/((performance.now()-t)/1000)/1e6;say(`↓ ${mb}MB档：${mbps.toFixed(0)} Mbps`);
+   if(!$('down').value||mbps>parseFloat($('down').value))$('down').value=mbps.toFixed(0);}catch(e){say('下载测失败')}}
+ say('上传测速 5MB…');
+ try{let data=new Uint8Array(5000000);let t=performance.now();await fetch('https://speed.cloudflare.com/__up',{method:'POST',body:data,cache:'no-store'});
+  let mbps=data.byteLength*8/((performance.now()-t)/1000)/1e6;$('up').value=mbps.toFixed(0);say(`↑ 上传：${mbps.toFixed(0)} Mbps`);}catch(e){say('上传测失败')}
+ say('<b>测完了。填机场名、月付、流量，核对解锁选项，点「算分并保存」。</b>');
+ btn.disabled=false;btn.textContent='重新自动测试';
+}
+render();
+</script></body></html>
