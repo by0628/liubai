@@ -25,7 +25,7 @@ small{color:#888;line-height:1.6;display:block} .row{display:flex;justify-conten
 <button onclick="autoTest()" id="autoBtn">开始自动测试</button>
 <div id="autoLog" style="margin-top:12px;font-size:14px;line-height:1.9"></div></div>
 <div class="card">
-<label>机场名字</label><input id="name" placeholder="如：帆桥">
+<input type="hidden" id="purityVal"><label>机场名字</label><input id="name" placeholder="如：帆桥">
 <div class="grid">
 <div><label>延迟 ms（越低越好）</label><input id="ping" type="number" inputmode="decimal" placeholder="如 60"></div>
 <div><label>下载 Mbps</label><input id="down" type="number" inputmode="decimal" placeholder="如 200"></div>
@@ -63,7 +63,7 @@ function calc(save){
  let sUp=isNaN(up)?0:clamp(5*up/100,0,5);
  let sStable=clamp(15-drop*4,0,15)*(0.5+0.5*parseFloat($('peak').value));
  let sUnlock=15*(parseFloat($('yt').value)*0.4+parseFloat($('gpt').value)*0.3+parseFloat($('nf').value)*0.3);
- let fraud=parseFloat($('fraud').value);let sClean=isNaN(fraud)?10*parseFloat($('clean').value):clamp(10*(1-fraud/100),0,10);
+ let fraud=parseFloat($('fraud').value);let pv=parseFloat($('purityVal').value);let sClean=!isNaN(fraud)?clamp(10*(1-fraud/100),0,10):(!isNaN(pv)?pv/10:10*parseFloat($('clean').value));
  let sRegion=5*parseFloat($('region').value);
  let perG=(price>0&&traffic>0)?price/traffic:null;
  let sValue=perG===null?0:clamp(10*(1-(perG-0.02)/0.28),0,10);
@@ -104,7 +104,7 @@ async function autoTest(){
      if(/pool|dynamic|dhcp|broadband|dsl|fiber|cable|residential|home|ppp/i.test(host)){purity=Math.min(98,purity+15);say('主机名像家宽拨号，纯净度上调');}
      if(/server|host|vps|cloud|dedicated|datacenter|colo/i.test(host)){purity=Math.max(10,purity-20);say('主机名像机房，纯净度下调');}
      say(`<b>修正后纯净度：${purity}/100</b>`);}}}catch(e){}
-  say(`要真欺诈值：<a href="https://ping0.cc" target="_blank" style="color:#6cf">点开 ping0.cc</a> 看一眼，把数字填到下面「ping0欺诈值」，算分就以它为准。`);
+  $('purityVal').value=purity;$('clean').value=purity>=80?1:(purity>=50?0.6:0.2);say(`要真欺诈值：<a href="https://ping0.cc" target="_blank" style="color:#6cf">点开 ping0.cc</a> 看一眼，把数字填到下面「ping0欺诈值」，算分就以它为准。`);
   $('clean').value=purity>=80?1:(purity>=50?0.6:0.2);
  }catch(e){say('出口IP：查不到')}
  // WebRTC 泄漏
