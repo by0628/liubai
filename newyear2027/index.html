@@ -1769,5 +1769,223 @@ addEventListener("hashchange",decodeHb);
 
 })();
 </script>
+<!-- 逐步开放：日期解锁层（2026-12-26 加入，不改原有功能） -->
+<style>
+.unlock-tag{display:block;font-size:9px;line-height:1.2;opacity:.75;font-weight:600;letter-spacing:.02em}
+.nav button.locked{opacity:.55}
+.stall.locked{opacity:.62}
+.stall.locked small{color:var(--red,#b9281f);font-weight:700}
+.lock-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;margin:14px 0;border:1.5px dashed rgba(185,40,31,.45);border-radius:16px;background:rgba(250,240,218,.6);color:#7a4a2b;font-size:14px}
+.lock-strip b{color:#b9281f}
+.lock-strip .lock-when{white-space:nowrap;font-size:12.5px;font-weight:700;color:#b9281f}
+.unlock-link{display:block;margin:10px auto 0;background:none;border:0;color:#a06a3b;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 8px}
+.unlock-cal{position:fixed;inset:0;z-index:60;background:rgba(40,10,8,.55);display:flex;align-items:flex-end;justify-content:center}
+.unlock-cal[hidden]{display:none}
+.unlock-cal-card{background:#fdf6e3;width:min(480px,100%);max-height:82vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(0,0,0,.3)}
+.unlock-cal-card h3{margin:0 0 4px;font-size:17px;color:#8f1d14}
+.unlock-cal-card p{margin:0 0 12px;font-size:12.5px;color:#8a6a4a}
+.unlock-cal-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid rgba(185,40,31,.12);font-size:14.5px;color:#5b3a22}
+.unlock-cal-row:last-of-type{border-bottom:0}
+.unlock-cal-row .st{white-space:nowrap;font-size:12.5px;font-weight:700}
+.unlock-cal-row .st.open{color:#2e7d4f}
+.unlock-cal-row .st.wait{color:#b9281f}
+.unlock-cal-close{display:block;width:100%;margin-top:14px;padding:11px;border:0;border-radius:99px;background:linear-gradient(160deg,#dc4438,#b9281f);color:#ffe9b0;font-size:15px;font-weight:700;cursor:pointer}
+</style>
+<script>
+(() => {
+  const FEATURES = [
+    {key:"street",  name:"逛年街 · 倒计时", date:null},
+    {key:"fortune", name:"摇羊年签",        date:null},
+    {key:"daily",   name:"每日一签",        date:null},
+    {key:"couplet", name:"挑春联",          date:"2026-12-30"},
+    {key:"greet",   name:"拜年话",          date:"2027-01-03"},
+    {key:"table",   name:"摆年夜饭",        date:"2027-01-07"},
+    {key:"lantern", name:"猜灯谜",          date:"2027-01-11"},
+    {key:"cut",     name:"剪窗花",          date:"2027-01-15"},
+    {key:"card",    name:"做拜年贺卡",      date:"2027-01-19"},
+    {key:"wishes",  name:"许愿放天灯",      date:"2027-01-23"},
+    {key:"customs", name:"从腊八到元宵",    date:null},
+  ];
+  const preview = new URLSearchParams(location.search).get("preview") === "all";
+  const now = new Date();
+  const today = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+  const byKey = {};
+  FEATURES.forEach(f => { f.open = preview || !f.date || today >= f.date; byKey[f.key] = f; });
+  const fmt = d => { const p = d.split("-"); return Number(p[1]) + "月" + Number(p[2]) + "日"; };
+
+  function toastMsg(text){
+    const t = document.getElementById("toast");
+    if(!t) return;
+    t.textContent = "";
+    const s = document.createElement("span"); s.textContent = text; t.append(s);
+    t.hidden = false;
+    clearTimeout(toastMsg.t); toastMsg.t = setTimeout(() => t.hidden = true, 2600);
+  }
+  const lockedTip = f => toastMsg("🔒「" + f.name + "」" + fmt(f.date) + "开启，到时再来逛");
+
+  /* 整分区锁定：底部导航 */
+  const NAV_LOCK = {table:"table", lantern:"lantern", craft:"cut", wishes:"wishes"};
+  document.querySelectorAll(".nav button[data-go]").forEach(b => {
+    const f = byKey[NAV_LOCK[b.dataset.go]];
+    if(f && !f.open){
+      b.classList.add("locked");
+      const tag = document.createElement("span");
+      tag.className = "unlock-tag"; tag.textContent = "🔒 " + fmt(f.date);
+      b.append(tag);
+      b.setAttribute("aria-label", b.textContent.trim() + "，" + fmt(f.date) + "开启");
+    }
+  });
+
+  /* 点击拦截（捕获阶段，先于页面原有处理）：锁定分区不进入 */
+  document.addEventListener("click", e => {
+    const go = e.target.closest("[data-go]");
+    if(go){
+      const f = byKey[NAV_LOCK[go.dataset.go]];
+      if(f && !f.open){ e.preventDefault(); e.stopPropagation(); lockedTip(f); return; }
+    }
+    const stall = e.target.closest(".stall.locked");
+    if(stall && stall.dataset.lockKey){
+      e.preventDefault(); e.stopPropagation(); lockedTip(byKey[stall.dataset.lockKey]);
+    }
+  }, true);
+
+  /* 年街摊位锁定标记（摊位会被页面重绘，用观察器补标） */
+  const STALL_LOCK = {"团圆桌":"table","猜灯谜":"lantern","剪窗花":"cut","拜年贺卡":"card","放天灯":"wishes"};
+  function decorateStalls(){
+    document.querySelectorAll("#stalls .stall").forEach(b => {
+      const nameEl = b.querySelector("b");
+      const f = nameEl && byKey[STALL_LOCK[nameEl.textContent.trim()]];
+      if(f && !f.open && !b.classList.contains("locked")){
+        b.classList.add("locked"); b.dataset.lockKey = f.key;
+        const small = b.querySelector("small");
+        if(small) small.textContent = "🔒 " + fmt(f.date) + "开启";
+      }
+    });
+  }
+  const stallsBox = document.getElementById("stalls");
+  if(stallsBox) new MutationObserver(decorateStalls).observe(stallsBox, {childList:true});
+  decorateStalls();
+
+  /* 页内子板块锁定：隐藏原面板，换一条小封条 */
+  function lockPanel(panel, f){
+    if(!panel || f.open) return;
+    panel.hidden = true;
+    const strip = document.createElement("div");
+    strip.className = "lock-strip";
+    strip.innerHTML = "<span>🔒 <b></b> 还在路上</span><span class='lock-when'></span>";
+    strip.querySelector("b").textContent = f.name;
+    strip.querySelector(".lock-when").textContent = fmt(f.date) + "开启";
+    strip.addEventListener("click", () => lockedTip(f));
+    panel.after(strip);
+  }
+  const panelOf = id => { const n = document.getElementById(id); return n ? n.closest(".panel") : null; };
+  lockPanel(panelOf("coupletPicker"), byKey.couplet);
+  lockPanel(panelOf("greetTabs"), byKey.greet);
+  lockPanel(panelOf("cut"), byKey.cut);
+  lockPanel(document.getElementById("cardMaker"), byKey.card);
+
+  /* 直达链接拦截：#table 等锁定分区跳回年街 */
+  function guardHash(){
+    const id = location.hash.slice(1);
+    const f = byKey[NAV_LOCK[id]];
+    if(f && !f.open){
+      history.replaceState(null, "", location.pathname + location.search + "#street");
+      document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === "street"));
+      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.go === "street"));
+      lockedTip(f);
+    }
+  }
+  addEventListener("hashchange", () => setTimeout(guardHash, 0));
+  guardHash();
+
+  /* 开启日历小入口（倒计时下方小字） */
+  const wrap = document.querySelector(".hero-title-wrap");
+  if(wrap){
+    const link = document.createElement("button");
+    link.type = "button"; link.className = "unlock-link";
+    const next = FEATURES.find(f => !f.open);
+    link.textContent = next ? ("🗓 新春开启日历 · 下一个「" + next.name + "」" + fmt(next.date) + "开")
+                            : "🗓 新春开启日历 · 全部已开启";
+    const cal = document.createElement("div");
+    cal.className = "unlock-cal"; cal.hidden = true;
+    cal.innerHTML = "<div class='unlock-cal-card' role='dialog' aria-modal='true' aria-label='新春开启日历'>" +
+      "<h3>🗓 新春开启日历</h3><p>游乐街每隔几天开一个新摊位，一直热闹到春节。</p>" +
+      FEATURES.map(f => "<div class='unlock-cal-row'><span>" + f.name + "</span><span class='st " +
+        (f.open ? "open'>✓ 已开启" : "wait'>🔒 " + fmt(f.date) + "开启") + "</span></div>").join("") +
+      "<button class='unlock-cal-close' type='button'>知道了</button></div>";
+    document.body.append(cal);
+    link.addEventListener("click", () => cal.hidden = false);
+    cal.addEventListener("click", e => { if(e.target === cal || e.target.closest(".unlock-cal-close")) cal.hidden = true; });
+    wrap.append(link);
+  }
+})();
+</script>
+<script>
+/* 每日一签（2026-12-26 加入） */
+(() => {
+  const SIGNS = [
+    ["上上签","羊角挂月，福气先到","三阳开泰之年，好事一件接一件，今日宜抬头走路，笑脸迎人。"],
+    ["上签","草原有风，羊群知归","心里惦记的事，今日会有回音，耐心等一等。"],
+    ["上签","暖阳照坡，青草正香","适合把拖了很久的小事收尾，收完一身轻。"],
+    ["中上签","小羊过桥，步步稳当","不求快，求稳。今日做事留三分余地，反而顺。"],
+    ["上上签","金羊衔穗，五谷丰登","财运在细水长流里，今日适合存钱、记账、做计划。"],
+    ["中上签","云开雾散，山路分明","想不通的问题，换个角度看就通了。"],
+    ["上签","羊毛柔软，心也柔软","今日宜对人说句软话，关系会暖一截。"],
+    ["中签","风吹草低，静观其变","今日宜静不宜动，少做决定，多观察。"],
+    ["上签","领头羊先行，群羊跟上","适合带头做一件小事，有人会跟着你一起。"],
+    ["上上签","喜气洋洋，满堂春光","今日人缘极佳，适合见朋友、发消息、约饭。"],
+    ["中上签","小火慢炖，香味自来","急不得的事今日别催，火候到了自然好。"],
+    ["上签","羊蹄踏雪，印记清晰","今日适合学习新东西，记得牢、用得上。"],
+    ["中签","阴云暂聚，晴日不远","情绪低一点没关系，早点休息，明天再战。"],
+    ["上签","青草有露，清晨最甜","早起的人今日有惊喜，适合晨间安排要事。"],
+    ["上上签","福羊临门，百事可乐","今日诸事皆宜，想做的事大胆去做。"],
+    ["中上签","绳结解开，心结自开","适合整理房间和桌面，整完心情也顺了。"],
+    ["上签","牧歌悠扬，远方有信","适合联系远方的朋友，一句问候值千金。"],
+    ["中签","羊群午休，养精蓄锐","今日宜补觉、补水、补营养，别硬撑。"],
+    ["上签","角尖顶开新路","遇到小阻碍别绕，轻轻顶一下就过去了。"],
+    ["上上签","三羊开泰，万象更新","适合开启新计划的第一步，开头顺，后面都顺。"],
+    ["中上签","温水煮茶，岁月安稳","今日适合陪家人，吃顿热乎饭。"],
+    ["上签","羊铃叮当，好运报到","留意身边的小声音小消息，藏着机会。"],
+    ["中签","草坡陡峭，慢行无碍","今日出行宜早不宜迟，预留时间不慌张。"],
+    ["上签","绒毛护体，寒气不侵","注意保暖，身体暖了运气也暖。"],
+  ];
+  const YI = ["宜：早睡早起","宜：给家人打个电话","宜：整理桌面","宜：多喝热水","宜：出门晒太阳","宜：写下今年愿望","宜：夸夸身边的人","宜：存一笔小钱","宜：学一道新菜","宜：散步半小时","宜：清理手机相册","宜：读几页书","宜：说句谢谢","宜：计划春节行程","宜：深呼吸三次","宜：早点吃晚饭"];
+  const JI = ["忌：熬夜刷手机","忌：冲动消费","忌：跟人抬杠","忌：空腹喝咖啡","忌：拖延小事","忌：久坐不动","忌：翻旧账","忌：暴饮暴食","忌：乱发脾气","忌：借钱给人","忌：淋雨受凉","忌：睡前想太多","忌：乱点陌生链接","忌：攀比","忌：憋着不说","忌：贪凉吃冰"];
+  const now = new Date();
+  const seedStr = now.getFullYear() + "-" + (now.getMonth()+1) + "-" + now.getDate();
+  let h = 2166136261;
+  for (const c of seedStr) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rnd = n => { h = Math.imul(h ^ (h >>> 15), 2246822519); h ^= h >>> 13; return (h >>> 0) % n; };
+  const sign = SIGNS[rnd(SIGNS.length)], yi = YI[rnd(YI.length)], ji = JI[rnd(JI.length)];
+
+  const style = document.createElement("style");
+  style.textContent = ".daily-card{text-align:center}.daily-grade{display:inline-block;padding:3px 14px;border-radius:99px;background:linear-gradient(160deg,#dc4438,#b9281f);color:#ffe9b0;font-weight:700;font-size:13px}.daily-title{font-size:21px;color:#8f1d14;margin:12px 0 6px;font-weight:800}.daily-text{font-size:14.5px;color:#5b3a22;line-height:1.7;margin:0 0 14px}.daily-yiji{display:flex;gap:10px}.daily-yiji span{flex:1;padding:9px 6px;border-radius:12px;font-size:13.5px;font-weight:700}.daily-yi{background:rgba(46,125,79,.12);color:#2e7d4f}.daily-ji{background:rgba(185,40,31,.1);color:#b9281f}.daily-date{font-size:12px;color:#a06a3b;margin-bottom:10px}";
+  document.head.append(style);
+
+  const cal = document.createElement("div");
+  cal.className = "unlock-cal"; cal.hidden = true;
+  cal.innerHTML = "<div class='unlock-cal-card daily-card' role='dialog' aria-modal='true' aria-label='每日一签'>" +
+    "<div class='daily-date'>🐐 " + now.getFullYear() + "年" + (now.getMonth()+1) + "月" + now.getDate() + "日 · 今日签</div>" +
+    "<span class='daily-grade'></span><div class='daily-title'></div><p class='daily-text'></p>" +
+    "<div class='daily-yiji'><span class='daily-yi'></span><span class='daily-ji'></span></div>" +
+    "<button class='unlock-cal-close' type='button'>收好这支签</button></div>";
+  cal.querySelector(".daily-grade").textContent = sign[0];
+  cal.querySelector(".daily-title").textContent = sign[1];
+  cal.querySelector(".daily-text").textContent = sign[2];
+  cal.querySelector(".daily-yi").textContent = yi;
+  cal.querySelector(".daily-ji").textContent = ji;
+  document.body.append(cal);
+  cal.addEventListener("click", e => { if (e.target === cal || e.target.closest(".unlock-cal-close")) cal.hidden = true; });
+
+  const nav = document.querySelector(".nav");
+  if (nav) {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", "每日一签");
+    b.innerHTML = "<i>🧧</i>每日签";
+    b.addEventListener("click", () => cal.hidden = false);
+    nav.append(b);
+  }
+})();
+</script>
 </body>
 </html>
